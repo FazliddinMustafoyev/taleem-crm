@@ -2,7 +2,7 @@
 
 namespace Taleem.Domain.Entities;
 
-public class Attendence : BaseEntity
+public class Attendance : BaseEntity
 {
     public required Student Student { get; set; }
     public required Group Group { get; set; }
