@@ -6,10 +6,16 @@ MinimumVisualStudioVersion = 10.0.40219.1
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "src", "src", "{36D591C7-65C7-A0D1-1CBC-10CDE441BDC8}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Taleem.Api", "src\Taleem.Api\Taleem.Api.csproj", "{99552B44-D096-EECB-4C89-226083524655}"
+	ProjectSection(ProjectDependencies) = postProject
+		{5AA4E719-9644-A77F-2D4C-B04A5F2501A3} = {5AA4E719-9644-A77F-2D4C-B04A5F2501A3}
+	EndProjectSection
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Taleem.Domain", "src\Taleem.Domain\Taleem.Domain.csproj", "{2E29EEED-4003-FD1A-9B67-1A2580C35CA4}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Taleem.Infrastructure", "src\Taleem.Infrastructure\Taleem.Infrastructure.csproj", "{5AA4E719-9644-A77F-2D4C-B04A5F2501A3}"
+	ProjectSection(ProjectDependencies) = postProject
+		{2E29EEED-4003-FD1A-9B67-1A2580C35CA4} = {2E29EEED-4003-FD1A-9B67-1A2580C35CA4}
+	EndProjectSection
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Taleem.Application", "src\Taleem.Application\Taleem.Application.csproj", "{AC67DA48-8F6A-CC8C-5591-83A39D532FB5}"
 EndProject
