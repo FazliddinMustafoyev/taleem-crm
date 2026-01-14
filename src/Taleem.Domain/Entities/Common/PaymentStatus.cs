@@ -3,7 +3,7 @@
 public enum PaymentStatus
 {
     UnPaid = 0,
-    PatiallyPaid = 1,
+    PartiallyPaid = 1,
     Paid = 2,
     
 }
