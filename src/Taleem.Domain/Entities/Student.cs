@@ -10,6 +10,10 @@ public class Student : BaseEntity
     public required string PhoneNumber { get; set; }
     public required DateTime DateOfBirth { get; set; }
     public required StudentStatusEnum Status { get; set; }
+
+    //Navigation
+    public int GroupId { get; set; }
+    public Group Group { get; set; } = null!;
     public Payment? Payment { get; set; }
 
     public DateTime? FinishedTime { get; set; }

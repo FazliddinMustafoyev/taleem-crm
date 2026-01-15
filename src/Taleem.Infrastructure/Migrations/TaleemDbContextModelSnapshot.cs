@@ -180,7 +180,7 @@ namespace Taleem.Infrastructure.Migrations
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
-                    b.Property<int?>("GroupId")
+                    b.Property<int>("GroupId")
                         .HasColumnType("int");
 
                     b.Property<string>("LastName")
@@ -377,13 +377,17 @@ namespace Taleem.Infrastructure.Migrations
 
             modelBuilder.Entity("Taleem.Domain.Entities.Student", b =>
                 {
-                    b.HasOne("Taleem.Domain.Entities.Group", null)
+                    b.HasOne("Taleem.Domain.Entities.Group", "Group")
                         .WithMany("Students")
-                        .HasForeignKey("GroupId");
+                        .HasForeignKey("GroupId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
 
                     b.HasOne("Taleem.Domain.Entities.Payment", "Payment")
                         .WithMany()
                         .HasForeignKey("PaymentId");
+
+                    b.Navigation("Group");
 
                     b.Navigation("Payment");
                 });

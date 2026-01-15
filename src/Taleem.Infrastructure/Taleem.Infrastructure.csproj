@@ -13,6 +13,7 @@
   </ItemGroup>
 
   <ItemGroup>
+    <ProjectReference Include="..\Taleem.Application\Taleem.Application.csproj" />
     <ProjectReference Include="..\Taleem.Domain\Taleem.Domain.csproj" />
   </ItemGroup>
 

@@ -15,9 +15,13 @@ EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Taleem.Infrastructure", "src\Taleem.Infrastructure\Taleem.Infrastructure.csproj", "{5AA4E719-9644-A77F-2D4C-B04A5F2501A3}"
 	ProjectSection(ProjectDependencies) = postProject
 		{2E29EEED-4003-FD1A-9B67-1A2580C35CA4} = {2E29EEED-4003-FD1A-9B67-1A2580C35CA4}
+		{AC67DA48-8F6A-CC8C-5591-83A39D532FB5} = {AC67DA48-8F6A-CC8C-5591-83A39D532FB5}
 	EndProjectSection
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Taleem.Application", "src\Taleem.Application\Taleem.Application.csproj", "{AC67DA48-8F6A-CC8C-5591-83A39D532FB5}"
+	ProjectSection(ProjectDependencies) = postProject
+		{2E29EEED-4003-FD1A-9B67-1A2580C35CA4} = {2E29EEED-4003-FD1A-9B67-1A2580C35CA4}
+	EndProjectSection
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
