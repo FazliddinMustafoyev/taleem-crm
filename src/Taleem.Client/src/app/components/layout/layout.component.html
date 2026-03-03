@@ -1,0 +1,36 @@
+<div class="app-shell" [class.sidebar-collapsed]="sidebarCollapsed">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <div class="sidebar-header">
+            <span class="logo" *ngIf="!sidebarCollapsed">🎓 Taleem</span>
+            <span class="logo-small" *ngIf="sidebarCollapsed">🎓</span>
+            <button class="toggle-btn" (click)="toggleSidebar()">☰</button>
+        </div>
+        <nav class="sidebar-nav">
+            <a *ngFor="let item of navItems" [routerLink]="item.path" routerLinkActive="active" class="nav-item">
+                <span class="nav-icon">{{ item.icon }}</span>
+                <span class="nav-label" *ngIf="!sidebarCollapsed">{{ item.label }}</span>
+            </a>
+        </nav>
+        <div class="sidebar-footer">
+            <button class="logout-btn" (click)="logout()">
+                <span class="nav-icon">🚪</span>
+                <span class="nav-label" *ngIf="!sidebarCollapsed">Logout</span>
+            </button>
+        </div>
+    </aside>
+
+    <!-- Main content -->
+    <main class="main-content">
+        <header class="top-bar">
+            <h2 class="page-title">Taleem CRM</h2>
+            <div class="user-info" *ngIf="authService.currentUser">
+                <span class="user-avatar">👤</span>
+                <span class="user-name">{{ authService.currentUser.fullName }}</span>
+            </div>
+        </header>
+        <div class="content-area">
+            <router-outlet></router-outlet>
+        </div>
+    </main>
+</div>

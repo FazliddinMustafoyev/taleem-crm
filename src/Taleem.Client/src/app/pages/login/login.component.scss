@@ -1,0 +1,116 @@
+.login-page {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    background: linear-gradient(135deg, #0d1117 0%, #161b22 50%, #1a1f2e 100%);
+}
+
+.login-card {
+    background: #161b22;
+    border: 1px solid #21262d;
+    border-radius: 16px;
+    padding: 48px 40px;
+    width: 100%;
+    max-width: 420px;
+    box-shadow: 0 16px 48px rgba(0, 0, 0, 0.4);
+}
+
+.login-header {
+    text-align: center;
+    margin-bottom: 36px;
+
+    .login-logo {
+        font-size: 3rem;
+        display: block;
+        margin-bottom: 12px;
+    }
+
+    h1 {
+        font-size: 1.8rem;
+        font-weight: 700;
+        background: linear-gradient(135deg, #58a6ff, #bc8cff);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        margin: 0 0 8px;
+    }
+
+    p {
+        color: #8b949e;
+        font-size: 0.95rem;
+        margin: 0;
+    }
+}
+
+.login-form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+
+    label {
+        font-size: 0.85rem;
+        font-weight: 600;
+        color: #c9d1d9;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+    }
+
+    input {
+        padding: 12px 16px;
+        background: #0d1117;
+        border: 1px solid #30363d;
+        border-radius: 8px;
+        color: #e1e4e8;
+        font-size: 1rem;
+        transition: all 0.2s;
+        outline: none;
+
+        &::placeholder {
+            color: #484f58;
+        }
+
+        &:focus {
+            border-color: #58a6ff;
+            box-shadow: 0 0 0 3px rgba(88, 166, 255, 0.15);
+        }
+    }
+}
+
+.error-msg {
+    color: #f85149;
+    font-size: 0.9rem;
+    text-align: center;
+    padding: 8px;
+    background: rgba(248, 81, 73, 0.1);
+    border-radius: 6px;
+}
+
+.login-btn {
+    padding: 14px;
+    background: linear-gradient(135deg, #238636, #2ea043);
+    border: none;
+    border-radius: 8px;
+    color: #fff;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s;
+    margin-top: 4px;
+
+    &:hover:not(:disabled) {
+        background: linear-gradient(135deg, #2ea043, #3fb950);
+        transform: translateY(-1px);
+        box-shadow: 0 4px 12px rgba(46, 160, 67, 0.3);
+    }
+
+    &:disabled {
+        opacity: 0.6;
+        cursor: not-allowed;
+    }
+}

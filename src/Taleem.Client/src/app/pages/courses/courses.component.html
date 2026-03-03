@@ -1,0 +1,50 @@
+<div class="page">
+    <div class="page-header">
+        <div>
+            <h1 class="page-heading">📚 Courses</h1>
+            <p class="page-subtitle">Manage courses</p>
+        </div>
+        <button class="btn btn-primary" (click)="openCreate()">+ Add Course</button>
+    </div>
+    <div class="table-container">
+        <table class="data-table">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Course Name</th>
+                    <th>Teachers</th>
+                    <th>Groups</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr *ngFor="let c of courses">
+                    <td>{{ c.id }}</td>
+                    <td><strong>{{ c.courseName }}</strong></td>
+                    <td>{{ c.teacherCount }}</td>
+                    <td>{{ c.groupCount }}</td>
+                    <td class="actions">
+                        <button class="btn-icon btn-edit" (click)="openEdit(c)">✏️</button>
+                        <button class="btn-icon btn-delete" (click)="deleteCourse(c.id)">🗑️</button>
+                    </td>
+                </tr>
+                <tr *ngIf="courses.length === 0">
+                    <td colspan="5" class="empty-row">No courses found</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+    <div class="modal-overlay" *ngIf="showForm" (click)="showForm = false">
+        <div class="modal-card" (click)="$event.stopPropagation()">
+            <h2>{{ editingId ? 'Edit Course' : 'Add Course' }}</h2>
+            <form (ngSubmit)="save()" class="modal-form">
+                <div class="form-group"><label>Course Name</label><input [(ngModel)]="formName" name="courseName"
+                        required></div>
+                <div class="modal-actions">
+                    <button type="button" class="btn btn-secondary" (click)="showForm = false">Cancel</button>
+                    <button type="submit" class="btn btn-primary">{{ editingId ? 'Update' : 'Create' }}</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>

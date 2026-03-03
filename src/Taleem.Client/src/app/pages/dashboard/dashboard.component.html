@@ -1,0 +1,42 @@
+<div class="dashboard">
+    <h1 class="page-heading">Dashboard</h1>
+    <p class="page-subtitle">Welcome to Taleem Education Management System</p>
+
+    <div class="stats-grid">
+        <div class="stat-card stat-students">
+            <div class="stat-icon">👨‍🎓</div>
+            <div class="stat-info">
+                <span class="stat-value">{{ stats.students }}</span>
+                <span class="stat-label">Total Students</span>
+            </div>
+        </div>
+        <div class="stat-card stat-teachers">
+            <div class="stat-icon">👨‍🏫</div>
+            <div class="stat-info">
+                <span class="stat-value">{{ stats.teachers }}</span>
+                <span class="stat-label">Total Teachers</span>
+            </div>
+        </div>
+        <div class="stat-card stat-courses">
+            <div class="stat-icon">📚</div>
+            <div class="stat-info">
+                <span class="stat-value">{{ stats.courses }}</span>
+                <span class="stat-label">Courses</span>
+            </div>
+        </div>
+        <div class="stat-card stat-groups">
+            <div class="stat-icon">👥</div>
+            <div class="stat-info">
+                <span class="stat-value">{{ stats.groups }}</span>
+                <span class="stat-label">Active Groups</span>
+            </div>
+        </div>
+        <div class="stat-card stat-payments">
+            <div class="stat-icon">⚠️</div>
+            <div class="stat-info">
+                <span class="stat-value">{{ stats.unpaidPayments }}</span>
+                <span class="stat-label">Unpaid Payments</span>
+            </div>
+        </div>
+    </div>
+</div>

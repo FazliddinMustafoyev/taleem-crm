@@ -1,0 +1,84 @@
+<div class="page">
+    <div class="page-header">
+        <div>
+            <h1 class="page-heading">✅ Attendance</h1>
+            <p class="page-subtitle">Track student attendance</p>
+        </div>
+        <button class="btn btn-primary" (click)="openCreate()">+ Record Attendance</button>
+    </div>
+
+    <div class="filter-tabs">
+        <button class="tab-btn" [class.active]="!selectedGroupId"
+            (click)="selectedGroupId = 0; filterByGroup()">All</button>
+        <button class="tab-btn" *ngFor="let g of groups" [class.active]="selectedGroupId === g.id"
+            (click)="selectedGroupId = g.id; filterByGroup()">{{ g.groupName }}</button>
+    </div>
+
+    <div class="table-container">
+        <table class="data-table">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Student</th>
+                    <th>Group</th>
+                    <th>Date</th>
+                    <th>Present</th>
+                    <th>Late</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr *ngFor="let a of attendances">
+                    <td>{{ a.id }}</td>
+                    <td><strong>{{ a.studentName }}</strong></td>
+                    <td><span class="badge">{{ a.groupName }}</span></td>
+                    <td>{{ a.lessonDate | date:'mediumDate' }}</td>
+                    <td><span [class]="a.isPresent ? 'badge badge-success' : 'badge badge-warn'">{{ a.isPresent ? 'Yes'
+                            : 'No' }}</span></td>
+                    <td><span *ngIf="a.isLate" class="badge badge-partial">Late</span></td>
+                    <td class="actions"><button class="btn-icon btn-delete"
+                            (click)="deleteAttendance(a.id)">🗑️</button></td>
+                </tr>
+                <tr *ngIf="attendances.length === 0">
+                    <td colspan="7" class="empty-row">No attendance records</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div class="modal-overlay" *ngIf="showForm" (click)="showForm = false">
+        <div class="modal-card" (click)="$event.stopPropagation()">
+            <h2>Record Attendance</h2>
+            <form (ngSubmit)="save()" class="modal-form">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Group</label>
+                        <select [(ngModel)]="form.groupId" name="groupId" required>
+                            <option [ngValue]="0" disabled>Select group</option>
+                            <option *ngFor="let g of groups" [ngValue]="g.id">{{ g.groupName }}</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Student</label>
+                        <select [(ngModel)]="form.studentId" name="studentId" required>
+                            <option [ngValue]="0" disabled>Select student</option>
+                            <option *ngFor="let s of students" [ngValue]="s.id">{{ s.fullName }}</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-group"><label>Date</label><input type="date" [(ngModel)]="form.lessonDate"
+                        name="lessonDate" required></div>
+                <div class="form-row">
+                    <div class="form-group"><label><input type="checkbox" [(ngModel)]="form.isPresent" name="isPresent">
+                            Present</label></div>
+                    <div class="form-group"><label><input type="checkbox" [(ngModel)]="form.isLate" name="isLate">
+                            Late</label></div>
+                </div>
+                <div class="modal-actions">
+                    <button type="button" class="btn btn-secondary" (click)="showForm = false">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Save</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>

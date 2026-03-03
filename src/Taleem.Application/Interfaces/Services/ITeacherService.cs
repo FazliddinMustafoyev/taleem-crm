@@ -1,4 +1,6 @@
-﻿namespace Taleem.Application.Interfaces.Services;
+﻿using Taleem.Application.DTOs.Teacher;
+
+namespace Taleem.Application.Interfaces.Services;
 
 public interface ITeacherService
 {
@@ -10,7 +12,7 @@ public interface ITeacherService
     Task DeleteAsync(int id);
 
     // Salary
-    Task<decimal> CalculateMonthlySalaryAsync(int teacherId, int year, int month);
+    Task<TeacherSalaryDto> CalculateSalaryAsync(int teacherId, DateTime startDate, DateTime endDate);
 
     // Statistics
     Task<int> GetGroupCountAsync(int teacherId);
