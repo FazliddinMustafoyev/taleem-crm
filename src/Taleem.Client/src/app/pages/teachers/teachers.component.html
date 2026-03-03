@@ -1,0 +1,81 @@
+<div class="page">
+    <div class="page-header">
+        <div>
+            <h1 class="page-heading">👨‍🏫 Teachers</h1>
+            <p class="page-subtitle">Manage teacher records</p>
+        </div>
+        <button class="btn btn-primary" (click)="openCreate()">+ Add Teacher</button>
+    </div>
+
+    <div class="search-bar">
+        <input type="text" [(ngModel)]="searchTerm" placeholder="Search teachers..." class="search-input">
+    </div>
+
+    <div class="table-container">
+        <table class="data-table">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Full Name</th>
+                    <th>Email</th>
+                    <th>Phone</th>
+                    <th>Course</th>
+                    <th>Groups</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr *ngFor="let t of filtered">
+                    <td>{{ t.id }}</td>
+                    <td><strong>{{ t.fullName }}</strong></td>
+                    <td>{{ t.email }}</td>
+                    <td>{{ t.phoneNumber }}</td>
+                    <td><span class="badge">{{ t.courseName }}</span></td>
+                    <td>{{ t.groupCount }}</td>
+                    <td class="actions">
+                        <button class="btn-icon btn-edit" (click)="openEdit(t)">✏️</button>
+                        <button class="btn-icon btn-delete" (click)="deleteTeacher(t.id)">🗑️</button>
+                    </td>
+                </tr>
+                <tr *ngIf="filtered.length === 0">
+                    <td colspan="7" class="empty-row">No teachers found</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div class="modal-overlay" *ngIf="showForm" (click)="showForm = false">
+        <div class="modal-card" (click)="$event.stopPropagation()">
+            <h2>{{ editingId ? 'Edit Teacher' : 'Add Teacher' }}</h2>
+            <form (ngSubmit)="save()" class="modal-form">
+                <div class="form-row">
+                    <div class="form-group"><label>First Name</label><input [(ngModel)]="form.firstName"
+                            name="firstName" required></div>
+                    <div class="form-group"><label>Last Name</label><input [(ngModel)]="form.lastName" name="lastName"
+                            required></div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group"><label>Email</label><input type="email" [(ngModel)]="form.email"
+                            name="email" required></div>
+                    <div class="form-group"><label>Phone</label><input [(ngModel)]="form.phoneNumber" name="phoneNumber"
+                            required></div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Course</label>
+                        <select [(ngModel)]="form.courseId" name="courseId" required>
+                            <option [ngValue]="0" disabled>Select course</option>
+                            <option *ngFor="let c of courses" [ngValue]="c.id">{{ c.courseName }}</option>
+                        </select>
+                    </div>
+                    <div class="form-group" *ngIf="!editingId"><label>Password</label><input type="password"
+                            [(ngModel)]="form.password" name="password" required></div>
+                </div>
+                <div class="modal-actions">
+                    <button type="button" class="btn btn-secondary" (click)="showForm = false">Cancel</button>
+                    <button type="submit" class="btn btn-primary">{{ editingId ? 'Update' : 'Create' }}</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>

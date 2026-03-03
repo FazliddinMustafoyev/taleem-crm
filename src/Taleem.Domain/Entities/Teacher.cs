@@ -12,6 +12,7 @@ public class Teacher : BaseEntity
     public required string PasswordSalt { get; set; }
     public int CourseId { get; set; }
     public required Course Course {  get; set; }
+    public decimal SalaryPerLesson { get; set; }
     public List<Group> Groups { get; set; } = new();
     public int GroupCount => Groups.Count;
 

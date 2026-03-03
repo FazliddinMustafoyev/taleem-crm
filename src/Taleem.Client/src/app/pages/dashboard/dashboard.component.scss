@@ -1,0 +1,98 @@
+.dashboard {
+    animation: fadeIn 0.3s ease;
+}
+
+.page-heading {
+    font-size: 1.8rem;
+    font-weight: 700;
+    margin: 0 0 4px;
+    color: #e1e4e8;
+}
+
+.page-subtitle {
+    color: #8b949e;
+    margin: 0 0 32px;
+    font-size: 1rem;
+}
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+}
+
+.stat-card {
+    background: #161b22;
+    border: 1px solid #21262d;
+    border-radius: 12px;
+    padding: 24px;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    transition: all 0.3s;
+
+    &:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+    }
+}
+
+.stat-icon {
+    font-size: 2.5rem;
+    width: 64px;
+    height: 64px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 12px;
+}
+
+.stat-students .stat-icon {
+    background: rgba(88, 166, 255, 0.12);
+}
+
+.stat-teachers .stat-icon {
+    background: rgba(188, 140, 255, 0.12);
+}
+
+.stat-courses .stat-icon {
+    background: rgba(63, 185, 80, 0.12);
+}
+
+.stat-groups .stat-icon {
+    background: rgba(210, 153, 34, 0.12);
+}
+
+.stat-payments .stat-icon {
+    background: rgba(248, 81, 73, 0.12);
+}
+
+.stat-info {
+    display: flex;
+    flex-direction: column;
+}
+
+.stat-value {
+    font-size: 2rem;
+    font-weight: 700;
+    color: #e1e4e8;
+    line-height: 1;
+}
+
+.stat-label {
+    font-size: 0.85rem;
+    color: #8b949e;
+    margin-top: 4px;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}

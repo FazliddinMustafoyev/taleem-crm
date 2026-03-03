@@ -1,0 +1,25 @@
+<div class="login-page">
+    <div class="login-card">
+        <div class="login-header">
+            <span class="login-logo">🎓</span>
+            <h1>Taleem CRM</h1>
+            <p>Education Management System</p>
+        </div>
+        <form (ngSubmit)="onLogin()" class="login-form">
+            <div class="form-group">
+                <label for="email">Email</label>
+                <input id="email" type="email" [(ngModel)]="email" name="email" placeholder="admin@taleem.com" required
+                    autocomplete="email">
+            </div>
+            <div class="form-group">
+                <label for="password">Password</label>
+                <input id="password" type="password" [(ngModel)]="password" name="password" placeholder="••••••••"
+                    required autocomplete="current-password">
+            </div>
+            <div class="error-msg" *ngIf="error">{{ error }}</div>
+            <button type="submit" class="login-btn" [disabled]="loading || !email || !password">
+                {{ loading ? 'Signing in...' : 'Sign In' }}
+            </button>
+        </form>
+    </div>
+</div>

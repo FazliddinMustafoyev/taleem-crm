@@ -1,0 +1,118 @@
+using Taleem.Application.DTOs.Payment;
+using Taleem.Application.Interfaces.Repositories;
+using Taleem.Application.Interfaces.Services;
+using Taleem.Application.Repositories;
+using Taleem.Domain.Entities;
+using Taleem.Domain.Entities.Common;
+
+namespace Taleem.Application.Services;
+
+public class PaymentService : IPaymentService
+{
+    private readonly IPaymentRepository _paymentRepository;
+    private readonly IStudentRepository _studentRepository;
+
+    public PaymentService(
+        IPaymentRepository paymentRepository,
+        IStudentRepository studentRepository)
+    {
+        _paymentRepository = paymentRepository;
+        _studentRepository = studentRepository;
+    }
+
+    public async Task<List<PaymentDto>> GetAllAsync()
+    {
+        var payments = await _paymentRepository.GetAllAsync();
+
+        return payments.Select(MapToDto).ToList();
+    }
+
+    public async Task<PaymentDto?> GetByIdAsync(int id)
+    {
+        var payment = await _paymentRepository.GetByIdAsync(id);
+        if (payment == null) return null;
+
+        return MapToDto(payment);
+    }
+
+    public async Task<PaymentDto> CreateAsync(CreatePaymentDto dto)
+    {
+        var student = await _studentRepository.GetByIdAsync(dto.StudentId);
+        if (student == null) throw new Exception("Student not found");
+
+        var payment = new Payment
+        {
+            PaymentDate = DateTime.UtcNow,
+            WarningDate = DateTime.UtcNow.AddDays(30),
+            Amount = dto.Amount,
+            Status = dto.Status,
+            Bonus = dto.Bonus,
+            LeftAmount = dto.Status == PaymentStatus.PartiallyPaid ? dto.Amount : 0,
+            CreatedAt = DateTime.UtcNow,
+            UpdatedAt = DateTime.UtcNow
+        };
+
+        // Link payment to student
+        student.Payment = payment;
+
+        await _paymentRepository.AddAsync(payment);
+        await _paymentRepository.SaveChangesAsync();
+
+        return new PaymentDto
+        {
+            Id = payment.Id,
+            StudentId = student.Id,
+            StudentName = $"{student.FirstName} {student.LastName}",
+            PaymentDate = payment.PaymentDate,
+            WarningDate = payment.WarningDate,
+            Amount = payment.Amount,
+            Status = payment.Status,
+            LeftAmount = payment.LeftAmount,
+            Bonus = payment.Bonus
+        };
+    }
+
+    public async Task UpdateAsync(int id, UpdatePaymentDto dto)
+    {
+        var payment = await _paymentRepository.GetByIdAsync(id);
+        if (payment == null) throw new Exception("Payment not found");
+
+        payment.Amount = dto.Amount;
+        payment.Status = dto.Status;
+        payment.LeftAmount = dto.LeftAmount;
+        payment.Bonus = dto.Bonus;
+        payment.UpdatedAt = DateTime.UtcNow;
+
+        _paymentRepository.Update(payment);
+        await _paymentRepository.SaveChangesAsync();
+    }
+
+    public async Task DeleteAsync(int id)
+    {
+        var payment = await _paymentRepository.GetByIdAsync(id);
+        if (payment == null) throw new Exception("Payment not found");
+
+        _paymentRepository.Delete(payment);
+        await _paymentRepository.SaveChangesAsync();
+    }
+
+    public async Task<List<PaymentDto>> GetUnpaidAsync()
+    {
+        var payments = await _paymentRepository.GetUnpaidAsync();
+        return payments.Select(MapToDto).ToList();
+    }
+
+    private static PaymentDto MapToDto(Payment p)
+    {
+        return new PaymentDto
+        {
+            Id = p.Id,
+            PaymentDate = p.PaymentDate,
+            WarningDate = p.WarningDate,
+            Amount = p.Amount,
+            Status = p.Status,
+            LeftAmount = p.LeftAmount,
+            Bonus = p.Bonus
+        };
+    }
+}

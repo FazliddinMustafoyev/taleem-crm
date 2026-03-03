@@ -1,0 +1,82 @@
+<div class="page">
+    <div class="page-header">
+        <div>
+            <h1 class="page-heading">💰 Payments</h1>
+            <p class="page-subtitle">Manage student payments</p>
+        </div>
+        <button class="btn btn-primary" (click)="openCreate()">+ Add Payment</button>
+    </div>
+
+    <div class="filter-tabs">
+        <button class="tab-btn" [class.active]="filter === 'all'" (click)="setFilter('all')">All Payments</button>
+        <button class="tab-btn" [class.active]="filter === 'unpaid'" (click)="setFilter('unpaid')">⚠️ Unpaid</button>
+    </div>
+
+    <div class="table-container">
+        <table class="data-table">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Student</th>
+                    <th>Amount</th>
+                    <th>Status</th>
+                    <th>Left</th>
+                    <th>Bonus</th>
+                    <th>Date</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr *ngFor="let p of payments">
+                    <td>{{ p.id }}</td>
+                    <td><strong>{{ p.studentName || '-' }}</strong></td>
+                    <td>{{ p.amount | number:'1.0-0' }}</td>
+                    <td><span class="badge" [ngClass]="statusClass(p.status)">{{ statusText(p.status) }}</span></td>
+                    <td>{{ p.leftAmount | number:'1.0-0' }}</td>
+                    <td>{{ p.bonus | number:'1.0-0' }}</td>
+                    <td>{{ p.paymentDate | date:'mediumDate' }}</td>
+                    <td class="actions">
+                        <button class="btn-icon btn-edit" (click)="openEdit(p)">✏️</button>
+                        <button class="btn-icon btn-delete" (click)="deletePayment(p.id)">🗑️</button>
+                    </td>
+                </tr>
+                <tr *ngIf="payments.length === 0">
+                    <td colspan="8" class="empty-row">No payments found</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div class="modal-overlay" *ngIf="showForm" (click)="showForm = false">
+        <div class="modal-card" (click)="$event.stopPropagation()">
+            <h2>{{ editingId ? 'Edit Payment' : 'Add Payment' }}</h2>
+            <form (ngSubmit)="save()" class="modal-form">
+                <div class="form-group" *ngIf="!editingId">
+                    <label>Student</label>
+                    <select [(ngModel)]="form.studentId" name="studentId" required>
+                        <option [ngValue]="0" disabled>Select student</option>
+                        <option *ngFor="let s of students" [ngValue]="s.id">{{ s.fullName }}</option>
+                    </select>
+                </div>
+                <div class="form-row">
+                    <div class="form-group"><label>Amount</label><input type="number" [(ngModel)]="form.amount"
+                            name="amount" required></div>
+                    <div class="form-group">
+                        <label>Status</label>
+                        <select [(ngModel)]="form.status" name="status" required>
+                            <option [ngValue]="0">Unpaid</option>
+                            <option [ngValue]="1">Partially Paid</option>
+                            <option [ngValue]="2">Paid</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-group"><label>Bonus</label><input type="number" [(ngModel)]="form.bonus" name="bonus">
+                </div>
+                <div class="modal-actions">
+                    <button type="button" class="btn btn-secondary" (click)="showForm = false">Cancel</button>
+                    <button type="submit" class="btn btn-primary">{{ editingId ? 'Update' : 'Create' }}</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>

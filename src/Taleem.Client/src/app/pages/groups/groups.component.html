@@ -1,0 +1,78 @@
+<div class="page">
+    <div class="page-header">
+        <div>
+            <h1 class="page-heading">👥 Groups</h1>
+            <p class="page-subtitle">Manage study groups</p>
+        </div>
+        <button class="btn btn-primary" (click)="openCreate()">+ Add Group</button>
+    </div>
+    <div class="table-container">
+        <table class="data-table">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Group Name</th>
+                    <th>Course</th>
+                    <th>Teacher</th>
+                    <th>Students</th>
+                    <th>Start</th>
+                    <th>End</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr *ngFor="let g of groups">
+                    <td>{{ g.id }}</td>
+                    <td><strong>{{ g.groupName }}</strong></td>
+                    <td><span class="badge">{{ g.courseName }}</span></td>
+                    <td>{{ g.teacherName }}</td>
+                    <td>{{ g.studentCount }}</td>
+                    <td>{{ g.startDate | date:'mediumDate' }}</td>
+                    <td>{{ g.endDate | date:'mediumDate' }}</td>
+                    <td class="actions">
+                        <button class="btn-icon btn-edit" (click)="openEdit(g)">✏️</button>
+                        <button class="btn-icon btn-delete" (click)="deleteGroup(g.id)">🗑️</button>
+                    </td>
+                </tr>
+                <tr *ngIf="groups.length === 0">
+                    <td colspan="8" class="empty-row">No groups found</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+    <div class="modal-overlay" *ngIf="showForm" (click)="showForm = false">
+        <div class="modal-card" (click)="$event.stopPropagation()">
+            <h2>{{ editingId ? 'Edit Group' : 'Add Group' }}</h2>
+            <form (ngSubmit)="save()" class="modal-form">
+                <div class="form-group"><label>Group Name</label><input [(ngModel)]="form.groupName" name="groupName"
+                        required></div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Course</label>
+                        <select [(ngModel)]="form.courseId" name="courseId" required>
+                            <option [ngValue]="0" disabled>Select course</option>
+                            <option *ngFor="let c of courses" [ngValue]="c.id">{{ c.courseName }}</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Teacher</label>
+                        <select [(ngModel)]="form.teacherId" name="teacherId" required>
+                            <option [ngValue]="0" disabled>Select teacher</option>
+                            <option *ngFor="let t of teachers" [ngValue]="t.id">{{ t.fullName }}</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group"><label>Start Date</label><input type="date" [(ngModel)]="form.startDate"
+                            name="startDate" required></div>
+                    <div class="form-group"><label>End Date</label><input type="date" [(ngModel)]="form.endDate"
+                            name="endDate" required></div>
+                </div>
+                <div class="modal-actions">
+                    <button type="button" class="btn btn-secondary" (click)="showForm = false">Cancel</button>
+                    <button type="submit" class="btn btn-primary">{{ editingId ? 'Update' : 'Create' }}</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
