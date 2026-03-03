@@ -40,4 +40,8 @@ public class Repository<T> : IRepository<T> where T : BaseEntity
     {
         _dbSet.Update(entity);
     }
+    public async Task SaveChangesAsync()
+    {
+        await _context.SaveChangesAsync();
+    }
 }

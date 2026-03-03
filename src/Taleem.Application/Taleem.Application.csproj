@@ -17,4 +17,8 @@
     <ProjectReference Include="..\Taleem.Domain\Taleem.Domain.csproj" />
   </ItemGroup>
 
+  <ItemGroup>
+    <Folder Include="DTOs\Teacher\" />
+  </ItemGroup>
+
 </Project>
