@@ -3,6 +3,7 @@ export interface StudentDto {
     fullName: string;
     dateOfBirth: string;
     groupId: number;
+    paymentStatus: number;
 }
 
 export interface CreateStudentDto {

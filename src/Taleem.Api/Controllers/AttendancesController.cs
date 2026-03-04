@@ -43,6 +43,13 @@ public class AttendancesController : ControllerBase
         return Ok(attendance);
     }
 
+    [HttpPost("bulk")]
+    public async Task<IActionResult> BulkCreate(BulkAttendanceDto dto)
+    {
+        await _attendanceService.BulkCreateAsync(dto);
+        return Ok();
+    }
+
     [HttpDelete("{id}")]
     public async Task<IActionResult> Delete(int id)
     {

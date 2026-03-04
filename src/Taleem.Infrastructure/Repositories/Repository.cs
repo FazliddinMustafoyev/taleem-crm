@@ -26,17 +26,17 @@ public class Repository<T> : IRepository<T> where T : BaseEntity
          _dbSet.Remove(entity);
     }
 
-    public async Task<List<T>> GetAllAsync()
+    public virtual async Task<List<T>> GetAllAsync()
     {
         return await _dbSet.ToListAsync();
     }
 
-    public async Task<T?> GetByIdAsync(int id)
+    public virtual async Task<T?> GetByIdAsync(int id)
     {
         return await _dbSet.FindAsync(id);
     }
 
-    public void Update(T entity)
+    public virtual void Update(T entity)
     {
         _dbSet.Update(entity);
     }

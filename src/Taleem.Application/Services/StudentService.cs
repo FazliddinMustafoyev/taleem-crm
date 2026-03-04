@@ -11,13 +11,16 @@ public class StudentService : IStudentService
 {
     private readonly IStudentRepository _studentRepository;
     private readonly IGroupRepository _groupRepository;
+    private readonly IPaymentRepository _paymentRepository;
 
     public StudentService(
         IStudentRepository studentRepository,
-        IGroupRepository groupRepository)
+        IGroupRepository groupRepository,
+        IPaymentRepository paymentRepository)
     {
         _studentRepository = studentRepository;
         _groupRepository = groupRepository;
+        _paymentRepository = paymentRepository;
     }
 
     public async Task<List<StudentDto>> GetAllAsync()
@@ -29,7 +32,8 @@ public class StudentService : IStudentService
             Id = s.Id,
             FullName = $"{s.FirstName} {s.LastName}",
             DateOfBirth = s.DateOfBirth,
-            GroupId = s.GroupId
+            GroupId = s.GroupId,
+            PaymentStatus = s.Payments.OrderByDescending(p => p.CreatedAt).Select(p => p.Status).FirstOrDefault()
         }).ToList();
     }
 
@@ -45,7 +49,8 @@ public class StudentService : IStudentService
             Id = student.Id,
             FullName = $"{student.FirstName} {student.LastName}",
             DateOfBirth = student.DateOfBirth,
-            GroupId = student.GroupId
+            GroupId = student.GroupId,
+            PaymentStatus = student.Payments.OrderByDescending(p => p.CreatedAt).Select(p => p.Status).FirstOrDefault()
         };
     }
 
@@ -72,12 +77,28 @@ public class StudentService : IStudentService
         await _studentRepository.AddAsync(student);
         await _studentRepository.SaveChangesAsync();
 
+        // Automatically create an UnPaid payment record for the new student
+        var initialPayment = new Payment
+        {
+            StudentId = student.Id,
+            PaymentDate = DateTime.UtcNow,
+            WarningDate = DateTime.UtcNow.AddDays(30),
+            Amount = 0, // Admin will update this later
+            Status = PaymentStatus.UnPaid,
+            CreatedAt = DateTime.UtcNow,
+            UpdatedAt = DateTime.UtcNow
+        };
+
+        await _paymentRepository.AddAsync(initialPayment);
+        await _paymentRepository.SaveChangesAsync();
+
         return new StudentDto
         {
             Id = student.Id,
             FullName = $"{student.FirstName} {student.LastName}",
             DateOfBirth = student.DateOfBirth,
-            GroupId = student.GroupId
+            GroupId = student.GroupId,
+            PaymentStatus = PaymentStatus.UnPaid
         };
     }
 

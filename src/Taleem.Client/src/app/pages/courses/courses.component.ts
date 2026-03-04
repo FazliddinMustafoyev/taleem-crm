@@ -37,6 +37,14 @@ export class CoursesComponent implements OnInit {
     }
 
     deleteCourse(id: number) {
-        if (confirm('Delete this course?')) this.courseService.delete(id).subscribe(() => this.load());
+        if (confirm('Delete this course?')) {
+            this.courseService.delete(id).subscribe({
+                next: () => this.load(),
+                error: (err) => {
+                    console.error(err);
+                    alert('Could not delete course. It may be linked to other records.');
+                }
+            });
+        }
     }
 }

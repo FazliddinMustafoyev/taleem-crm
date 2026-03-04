@@ -8,6 +8,8 @@ export interface PaymentDto {
     status: number;
     leftAmount: number | null;
     bonus: number | null;
+    forMonth: string | null;
+    groupName: string | null;
 }
 
 export interface CreatePaymentDto {
@@ -15,11 +17,14 @@ export interface CreatePaymentDto {
     amount: number;
     status: number;
     bonus: number | null;
+    forMonth: string | null;
 }
 
 export interface UpdatePaymentDto {
+    studentId: number;
     amount: number;
     status: number;
     leftAmount: number | null;
     bonus: number | null;
+    forMonth: string | null;
 }

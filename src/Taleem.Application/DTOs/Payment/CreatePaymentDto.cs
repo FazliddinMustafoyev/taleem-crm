@@ -8,4 +8,5 @@ public class CreatePaymentDto
     public decimal Amount { get; set; }
     public PaymentStatus Status { get; set; }
     public decimal? Bonus { get; set; }
+    public DateTime? ForMonth { get; set; }
 }

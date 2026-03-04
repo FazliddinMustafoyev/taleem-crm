@@ -2,7 +2,7 @@ import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
 import { environment } from '../../environments/environment';
-import { AttendanceDto, CreateAttendanceDto } from '../models/attendance.model';
+import { AttendanceDto, CreateAttendanceDto, BulkAttendanceDto } from '../models/attendance.model';
 
 @Injectable({ providedIn: 'root' })
 export class AttendanceService {
@@ -24,6 +24,10 @@ export class AttendanceService {
 
     create(dto: CreateAttendanceDto): Observable<AttendanceDto> {
         return this.http.post<AttendanceDto>(this.url, dto);
+    }
+
+    bulkCreate(dto: BulkAttendanceDto): Observable<void> {
+        return this.http.post<void>(`${this.url}/bulk`, dto);
     }
 
     delete(id: number): Observable<void> {

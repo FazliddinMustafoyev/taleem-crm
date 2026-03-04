@@ -19,6 +19,7 @@
                     <th>Full Name</th>
                     <th>Date of Birth</th>
                     <th>Group</th>
+                    <th>Payment Status</th>
                     <th>Actions</th>
                 </tr>
             </thead>
@@ -28,6 +29,8 @@
                     <td><strong>{{ s.fullName }}</strong></td>
                     <td>{{ s.dateOfBirth | date:'mediumDate' }}</td>
                     <td><span class="badge">{{ getGroupName(s.groupId) }}</span></td>
+                    <td><span class="badge" [class]="getStatusClass(s.paymentStatus)">{{ getStatusText(s.paymentStatus)
+                            }}</span></td>
                     <td class="actions">
                         <button class="btn-icon btn-edit" (click)="openEdit(s)">✏️</button>
                         <button class="btn-icon btn-delete" (click)="deleteStudent(s.id)">🗑️</button>

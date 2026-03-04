@@ -50,6 +50,14 @@ export class GroupsComponent implements OnInit {
     }
 
     deleteGroup(id: number) {
-        if (confirm('Delete this group?')) this.groupService.delete(id).subscribe(() => this.load());
+        if (confirm('Delete this group?')) {
+            this.groupService.delete(id).subscribe({
+                next: () => this.load(),
+                error: (err) => {
+                    console.error(err);
+                    alert('Could not delete group. It may be linked to other records.');
+                }
+            });
+        }
     }
 }

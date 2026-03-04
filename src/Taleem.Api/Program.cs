@@ -37,6 +37,8 @@ builder.Services.AddScoped<ICourseService, CourseService>();
 builder.Services.AddScoped<IAttendanceService, AttendanceService>();
 builder.Services.AddScoped<IPaymentService, PaymentService>();
 builder.Services.AddScoped<IUserService, UserService>();
+builder.Services.AddScoped<IFinanceService, Taleem.Infrastructure.Services.FinanceService>();
+builder.Services.AddScoped<INewsService, Taleem.Infrastructure.Services.NewsService>();
 
 // CORS
 builder.Services.AddCors(options =>

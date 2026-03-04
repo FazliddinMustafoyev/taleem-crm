@@ -4,7 +4,9 @@
             <h1 class="page-heading">✅ Attendance</h1>
             <p class="page-subtitle">Track student attendance</p>
         </div>
-        <button class="btn btn-primary" (click)="openCreate()">+ Record Attendance</button>
+        <button class="btn btn-primary" (click)="openBulkMarking()" [disabled]="!selectedGroupId">
+            + Bulk Record ({{ selectedGroupId ? 'Selected Group' : 'Select Group First' }})
+        </button>
     </div>
 
     <div class="filter-tabs">
@@ -40,45 +42,53 @@
                             (click)="deleteAttendance(a.id)">🗑️</button></td>
                 </tr>
                 <tr *ngIf="attendances.length === 0">
-                    <td colspan="7" class="empty-row">No attendance records</td>
+                    <td colspan="7" class="empty-row">No attendance records found for this selection</td>
                 </tr>
             </tbody>
         </table>
     </div>
 
-    <div class="modal-overlay" *ngIf="showForm" (click)="showForm = false">
-        <div class="modal-card" (click)="$event.stopPropagation()">
-            <h2>Record Attendance</h2>
-            <form (ngSubmit)="save()" class="modal-form">
-                <div class="form-row">
-                    <div class="form-group">
-                        <label>Group</label>
-                        <select [(ngModel)]="form.groupId" name="groupId" required>
-                            <option [ngValue]="0" disabled>Select group</option>
-                            <option *ngFor="let g of groups" [ngValue]="g.id">{{ g.groupName }}</option>
-                        </select>
-                    </div>
-                    <div class="form-group">
-                        <label>Student</label>
-                        <select [(ngModel)]="form.studentId" name="studentId" required>
-                            <option [ngValue]="0" disabled>Select student</option>
-                            <option *ngFor="let s of students" [ngValue]="s.id">{{ s.fullName }}</option>
-                        </select>
-                    </div>
+    <!-- Bulk Marking Modal -->
+    <div class="modal-overlay" *ngIf="showBulkForm" (click)="showBulkForm = false">
+        <div class="modal-card" (click)="$event.stopPropagation()" style="max-width: 800px;">
+            <h2>Record Bulk Attendance</h2>
+            <div class="bulk-header" style="margin-bottom: 20px; display: flex; gap: 20px; align-items: center;">
+                <div class="form-group">
+                    <label>Lesson Date</label>
+                    <input type="date" [(ngModel)]="bulkDate" class="search-input">
                 </div>
-                <div class="form-group"><label>Date</label><input type="date" [(ngModel)]="form.lessonDate"
-                        name="lessonDate" required></div>
-                <div class="form-row">
-                    <div class="form-group"><label><input type="checkbox" [(ngModel)]="form.isPresent" name="isPresent">
-                            Present</label></div>
-                    <div class="form-group"><label><input type="checkbox" [(ngModel)]="form.isLate" name="isLate">
-                            Late</label></div>
+                <div style="color: #8b949e; font-size: 0.9rem;">
+                    Marking attendance for group: <strong>{{ groups[0].groupName }}</strong>
                 </div>
-                <div class="modal-actions">
-                    <button type="button" class="btn btn-secondary" (click)="showForm = false">Cancel</button>
-                    <button type="submit" class="btn btn-primary">Save</button>
-                </div>
-            </form>
+            </div>
+
+            <div class="table-container" style="max-height: 400px; overflow-y: auto;">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Student Name</th>
+                            <th>Present</th>
+                            <th>Late</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr *ngFor="let s of studentAttendances; let i = index">
+                            <td><strong>{{ s.studentName }}</strong></td>
+                            <td>
+                                <input type="checkbox" [(ngModel)]="s.isPresent" [name]="'present_' + i">
+                            </td>
+                            <td>
+                                <input type="checkbox" [(ngModel)]="s.isLate" [name]="'late_' + i">
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="modal-actions" style="margin-top: 24px;">
+                <button type="button" class="btn btn-secondary" (click)="showBulkForm = false">Cancel</button>
+                <button type="button" class="btn btn-primary" (click)="saveBulk()">Save All Records</button>
+            </div>
         </div>
     </div>
 </div>

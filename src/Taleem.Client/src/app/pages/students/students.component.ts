@@ -67,11 +67,30 @@ export class StudentsComponent implements OnInit {
 
     deleteStudent(id: number) {
         if (confirm('Are you sure you want to delete this student?')) {
-            this.studentService.delete(id).subscribe(() => this.load());
+            this.studentService.delete(id).subscribe({
+                next: () => this.load(),
+                error: (err) => {
+                    console.error(err);
+                    alert('Could not delete student. They may be linked to other records.');
+                }
+            });
         }
     }
 
     getGroupName(id: number): string {
         return this.groups.find(g => g.id === id)?.groupName || '-';
+    }
+
+    getStatusText(s: any): string {
+        if (s === 0 || s === 'UnPaid') return 'Unpaid';
+        if (s === 1 || s === 'PartiallyPaid') return 'Partially Paid';
+        if (s === 2 || s === 'Paid') return 'Paid';
+        return 'Unknown';
+    }
+    getStatusClass(s: any): string {
+        if (s === 0 || s === 'UnPaid') return 'badge-warn';
+        if (s === 1 || s === 'PartiallyPaid') return 'badge-partial';
+        if (s === 2 || s === 'Paid') return 'badge-success';
+        return '';
     }
 }

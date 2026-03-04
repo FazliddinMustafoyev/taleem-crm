@@ -13,4 +13,6 @@ public class PaymentDto
     public PaymentStatus Status { get; set; }
     public decimal? LeftAmount { get; set; }
     public decimal? Bonus { get; set; }
+    public DateTime? ForMonth { get; set; }
+    public string? GroupName { get; set; }
 }

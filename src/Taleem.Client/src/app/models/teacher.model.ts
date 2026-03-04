@@ -6,6 +6,7 @@ export interface TeacherDto {
     courseId: number;
     courseName: string;
     groupCount: number;
+    salaryPercentage: number;
 }
 
 export interface CreateTeacherDto {
@@ -15,6 +16,7 @@ export interface CreateTeacherDto {
     email: string;
     password: string;
     courseId: number;
+    salaryPercentage: number;
 }
 
 export interface UpdateTeacherDto {
@@ -23,4 +25,13 @@ export interface UpdateTeacherDto {
     phoneNumber: string;
     email: string;
     courseId: number;
+    salaryPercentage: number;
+}
+
+export interface TeacherSalaryDto {
+    teacherId: number;
+    teacherName: string;
+    totalLessons: number;
+    totalPayments: number;
+    amount: number;
 }

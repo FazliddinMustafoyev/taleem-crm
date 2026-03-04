@@ -14,7 +14,7 @@ public class Student : BaseEntity
     //Navigation
     public int GroupId { get; set; }
     public Group Group { get; set; } = null!;
-    public Payment? Payment { get; set; }
+    public List<Payment> Payments { get; set; } = new();
 
     public DateTime? FinishedTime { get; set; }
     public DateTime? StartedTime { get; set; }

@@ -52,9 +52,9 @@ public class TeachersController : ControllerBase
     }
 
     [HttpGet("{id}/salary")]
-    public async Task<ActionResult<decimal>> GetMonthlySalary(int id, [FromQuery] int year, [FromQuery] int month)
+    public async Task<ActionResult<TeacherSalaryDto>> GetSalary(int id, [FromQuery] DateTime startDate, [FromQuery] DateTime endDate)
     {
-        var salary = await _teacherService.CalculateMonthlySalaryAsync(id, year, month);
+        var salary = await _teacherService.CalculateSalaryAsync(id, startDate, endDate);
         return Ok(salary);
     }
 
