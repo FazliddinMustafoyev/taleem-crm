@@ -10,7 +10,7 @@ public class AttendanceConfiguration : IEntityTypeConfiguration<Attendance>
     {
         builder.HasOne(a => a.Student)
                .WithMany()
-               .OnDelete(DeleteBehavior.Restrict);
+               .OnDelete(DeleteBehavior.Cascade);
 
         builder.HasOne(a => a.Group)
                .WithMany()

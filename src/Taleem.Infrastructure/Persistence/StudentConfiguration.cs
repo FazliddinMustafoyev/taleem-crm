@@ -11,6 +11,6 @@ public class StudentConfiguration : IEntityTypeConfiguration<Student>
         builder.HasOne(s => s.Group)
                .WithMany(g => g.Students)
                .HasForeignKey(s => s.GroupId)
-               .OnDelete(DeleteBehavior.Restrict);
+               .OnDelete(DeleteBehavior.Cascade);
     }
 }

@@ -1,13 +1,25 @@
 <div class="dashboard">
-    <h1 class="page-heading">Dashboard</h1>
-    <p class="page-subtitle">Welcome to Taleem Education Management System</p>
+    <div class="page-header">
+        <div class="header-content">
+            <h1 class="page-heading">Dashboard</h1>
+            <p class="page-subtitle">Welcome to Taleem Education Management System</p>
+        </div>
+    </div>
 
+    <!-- General Stats -->
     <div class="stats-grid">
         <div class="stat-card stat-students">
             <div class="stat-icon">👨‍🎓</div>
             <div class="stat-info">
                 <span class="stat-value">{{ stats.students }}</span>
                 <span class="stat-label">Total Students</span>
+                <div class="growth" *ngIf="financeStats?.studentGrowth?.[0]">
+                    <span [class.positive]="financeStats!.studentGrowth[0].difference >= 0">
+                        {{ financeStats!.studentGrowth[0].difference >= 0 ? '↑' : '↓' }}
+                        {{ financeStats!.studentGrowth[0].difference }}
+                    </span>
+                    <span class="growth-label">vs Last Month</span>
+                </div>
             </div>
         </div>
         <div class="stat-card stat-teachers">
@@ -15,13 +27,6 @@
             <div class="stat-info">
                 <span class="stat-value">{{ stats.teachers }}</span>
                 <span class="stat-label">Total Teachers</span>
-            </div>
-        </div>
-        <div class="stat-card stat-courses">
-            <div class="stat-icon">📚</div>
-            <div class="stat-info">
-                <span class="stat-value">{{ stats.courses }}</span>
-                <span class="stat-label">Courses</span>
             </div>
         </div>
         <div class="stat-card stat-groups">
@@ -37,6 +42,90 @@
                 <span class="stat-value">{{ stats.unpaidPayments }}</span>
                 <span class="stat-label">Unpaid Payments</span>
             </div>
+        </div>
+    </div>
+
+    <!-- Financial Overview -->
+    <div class="section-header">
+        <h2 class="section-title">Financial Overview</h2>
+        <div class="filters">
+            <select [(ngModel)]="selectedMonth" (change)="onDateChange()">
+                <option *ngFor="let m of months" [value]="m.id">{{m.name}}</option>
+            </select>
+            <select [(ngModel)]="selectedYear" (change)="onDateChange()">
+                <option *ngFor="let y of years" [value]="y">{{y}}</option>
+            </select>
+        </div>
+    </div>
+
+    <div *ngIf="loading" class="loading-state">Loading financial data...</div>
+
+    <div *ngIf="!loading" class="stats-grid finance-grid">
+        <div class="stat-card income-card">
+            <div class="stat-info">
+                <span class="stat-label">Total Income</span>
+                <span class="stat-value">{{ financeStats?.totalStudentIncome | currency }}</span>
+            </div>
+        </div>
+        <div class="stat-card salary-card">
+            <div class="stat-info">
+                <span class="stat-label">Teacher Salaries</span>
+                <span class="stat-value">- {{ financeStats?.totalTeacherSalaries | currency }}</span>
+            </div>
+        </div>
+        <div class="stat-card expense-card">
+            <div class="stat-info">
+                <span class="stat-label">Other Expenses</span>
+                <span class="stat-value">- {{ financeStats?.totalExpenses | currency }}</span>
+            </div>
+        </div>
+        <div class="stat-card profit-card" [class.negative]="(financeStats?.netProfit ?? 0) < 0">
+            <div class="stat-info">
+                <span class="stat-label">Net Profit</span>
+                <span class="stat-value">{{ financeStats?.netProfit | currency }}</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Teacher Performance Table -->
+    <div class="card teacher-stats-card">
+        <h3 class="card-title">Teacher Statistics & Payroll</h3>
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Teacher Name</th>
+                        <th>Students</th>
+                        <th>Total Month Salary</th>
+                        <th>Advances</th>
+                        <th>Remaining to Pay</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr *ngFor="let t of financeStats?.teacherStats">
+                        <td>{{ t.teacherName }}</td>
+                        <td>{{ t.studentCount }}</td>
+                        <td>{{ t.totalMonthlySalary | currency }}</td>
+                        <td class="text-danger">{{ t.totalAdvances | currency }}</td>
+                        <td class="font-bold">{{ t.remainingSalary | currency }}</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+    <!-- News Section -->
+    <h2 class="section-title">Latest Announcements</h2>
+    <div class="news-grid">
+        <div class="news-card" *ngFor="let item of news">
+            <img *ngIf="item.imageUrl" [src]="item.imageUrl" [alt]="item.title" class="news-image">
+            <div class="news-content">
+                <span class="news-date">{{ item.publishedAt | date }}</span>
+                <h3 class="news-title">{{ item.title }}</h3>
+                <p class="news-text">{{ item.content | slice:0:150 }}{{ item.content.length > 150 ? '...' : '' }}</p>
+            </div>
+        </div>
+        <div *ngIf="news.length === 0" class="no-news">
+            <p>No recent announcements</p>
         </div>
     </div>
 </div>

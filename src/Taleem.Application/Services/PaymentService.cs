@@ -42,18 +42,17 @@ public class PaymentService : IPaymentService
 
         var payment = new Payment
         {
+            StudentId = dto.StudentId,
             PaymentDate = DateTime.UtcNow,
             WarningDate = DateTime.UtcNow.AddDays(30),
             Amount = dto.Amount,
             Status = dto.Status,
             Bonus = dto.Bonus,
             LeftAmount = dto.Status == PaymentStatus.PartiallyPaid ? dto.Amount : 0,
+            ForMonth = dto.ForMonth,
             CreatedAt = DateTime.UtcNow,
             UpdatedAt = DateTime.UtcNow
         };
-
-        // Link payment to student
-        student.Payment = payment;
 
         await _paymentRepository.AddAsync(payment);
         await _paymentRepository.SaveChangesAsync();
@@ -68,7 +67,9 @@ public class PaymentService : IPaymentService
             Amount = payment.Amount,
             Status = payment.Status,
             LeftAmount = payment.LeftAmount,
-            Bonus = payment.Bonus
+            Bonus = payment.Bonus,
+            ForMonth = payment.ForMonth,
+            GroupName = student.Group?.GroupName
         };
     }
 
@@ -77,10 +78,12 @@ public class PaymentService : IPaymentService
         var payment = await _paymentRepository.GetByIdAsync(id);
         if (payment == null) throw new Exception("Payment not found");
 
+        payment.StudentId = dto.StudentId;
         payment.Amount = dto.Amount;
         payment.Status = dto.Status;
         payment.LeftAmount = dto.LeftAmount;
         payment.Bonus = dto.Bonus;
+        payment.ForMonth = dto.ForMonth;
         payment.UpdatedAt = DateTime.UtcNow;
 
         _paymentRepository.Update(payment);
@@ -107,12 +110,16 @@ public class PaymentService : IPaymentService
         return new PaymentDto
         {
             Id = p.Id,
+            StudentId = p.StudentId,
+            StudentName = p.Student != null ? $"{p.Student.FirstName} {p.Student.LastName}" : "",
             PaymentDate = p.PaymentDate,
             WarningDate = p.WarningDate,
             Amount = p.Amount,
             Status = p.Status,
             LeftAmount = p.LeftAmount,
-            Bonus = p.Bonus
+            Bonus = p.Bonus,
+            ForMonth = p.ForMonth,
+            GroupName = p.Student?.Group?.GroupName
         };
     }
 }

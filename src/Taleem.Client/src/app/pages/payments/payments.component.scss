@@ -1,1 +1,77 @@
 @import '../shared-page';
+
+.filter-tabs {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    background: #161b22;
+    padding: 12px 20px;
+    border-radius: 12px;
+    border: 1px solid #30363d;
+
+    .tabs {
+        display: flex;
+        gap: 8px;
+    }
+
+    .group-filter {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+
+        .filter-select {
+            padding: 8px 16px;
+            background: #21262d;
+            border: 1px solid #30363d;
+            border-radius: 8px;
+            color: #c9d1d9;
+            outline: none;
+            font-size: 0.9rem;
+            min-width: 180px;
+
+            &:focus {
+                border-color: #58a6ff;
+            }
+        }
+    }
+}
+
+.badge-group {
+    background: rgba(88, 166, 255, 0.15);
+    color: #58a6ff;
+    border: 1px solid rgba(88, 166, 255, 0.3);
+    padding: 2px 8px;
+    border-radius: 4px;
+    font-size: 0.8rem;
+}
+
+.modal-card {
+    max-width: 600px;
+    width: 90%;
+}
+
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+
+    @media (max-width: 600px) {
+        grid-template-columns: 1fr;
+    }
+}
+
+input[type="month"] {
+    background: #21262d;
+    border: 1px solid #30363d;
+    border-radius: 6px;
+    color: #c9d1d9;
+    padding: 8px 12px;
+    font-size: 0.95rem;
+    width: 100%;
+
+    &::-webkit-calendar-picker-indicator {
+        filter: invert(1);
+        cursor: pointer;
+    }
+}

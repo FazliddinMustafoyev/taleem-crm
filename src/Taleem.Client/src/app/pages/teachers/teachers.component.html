@@ -8,7 +8,8 @@
     </div>
 
     <div class="search-bar">
-        <input type="text" [(ngModel)]="searchTerm" placeholder="Search teachers..." class="search-input">
+        <input type="text" [(ngModel)]="searchTerm" placeholder="Search teachers by name or email..."
+            class="search-input">
     </div>
 
     <div class="table-container">
@@ -18,9 +19,9 @@
                     <th>ID</th>
                     <th>Full Name</th>
                     <th>Email</th>
-                    <th>Phone</th>
                     <th>Course</th>
                     <th>Groups</th>
+                    <th *ngIf="isAdmin">Percentage (%)</th>
                     <th>Actions</th>
                 </tr>
             </thead>
@@ -29,10 +30,12 @@
                     <td>{{ t.id }}</td>
                     <td><strong>{{ t.fullName }}</strong></td>
                     <td>{{ t.email }}</td>
-                    <td>{{ t.phoneNumber }}</td>
                     <td><span class="badge">{{ t.courseName }}</span></td>
                     <td>{{ t.groupCount }}</td>
+                    <td *ngIf="isAdmin"><strong>{{ t.salaryPercentage }}%</strong></td>
                     <td class="actions">
+                        <button *ngIf="isAdmin" class="btn-icon" (click)="openSalary(t)"
+                            title="Calculate Salary">💰</button>
                         <button class="btn-icon btn-edit" (click)="openEdit(t)">✏️</button>
                         <button class="btn-icon btn-delete" (click)="deleteTeacher(t.id)">🗑️</button>
                     </td>
@@ -44,6 +47,7 @@
         </table>
     </div>
 
+    <!-- Add/Edit Modal -->
     <div class="modal-overlay" *ngIf="showForm" (click)="showForm = false">
         <div class="modal-card" (click)="$event.stopPropagation()">
             <h2>{{ editingId ? 'Edit Teacher' : 'Add Teacher' }}</h2>
@@ -68,14 +72,67 @@
                             <option *ngFor="let c of courses" [ngValue]="c.id">{{ c.courseName }}</option>
                         </select>
                     </div>
-                    <div class="form-group" *ngIf="!editingId"><label>Password</label><input type="password"
-                            [(ngModel)]="form.password" name="password" required></div>
+                    <div class="form-group"><label>Salary Percentage (%)</label><input type="number"
+                            [(ngModel)]="form.salaryPercentage" name="salaryPercentage" required></div>
                 </div>
+                <div class="form-group" *ngIf="!editingId"><label>Password</label><input type="password"
+                        [(ngModel)]="form.password" name="password" required></div>
+
                 <div class="modal-actions">
                     <button type="button" class="btn btn-secondary" (click)="showForm = false">Cancel</button>
                     <button type="submit" class="btn btn-primary">{{ editingId ? 'Update' : 'Create' }}</button>
                 </div>
             </form>
+        </div>
+    </div>
+
+    <!-- Salary Calculation Modal -->
+    <div class="modal-overlay" *ngIf="showSalaryModal" (click)="showSalaryModal = false">
+        <div class="modal-card" (click)="$event.stopPropagation()">
+            <h2>Salary Calculation: {{ currentTeacher?.fullName }}</h2>
+            <div class="modal-form">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Start Date</label>
+                        <input type="date" [(ngModel)]="startDate" name="startDate">
+                    </div>
+                    <div class="form-group">
+                        <label>End Date</label>
+                        <input type="date" [(ngModel)]="endDate" name="endDate">
+                    </div>
+                </div>
+                <button type="button" class="btn btn-primary" (click)="calculateSalary()"
+                    style="width: 100%; margin-top: 10px;">
+                    Calculate
+                </button>
+
+                <div class="salary-results" *ngIf="calculatedSalary"
+                    style="margin-top: 24px; padding: 20px; background: rgba(255,255,255,0.05); border-radius: 8px;">
+                    <div style="display: flex; justify-content: space-between; margin-bottom: 12px;">
+                        <span>Lesson Dates Found:</span>
+                        <strong style="color: #58a6ff;">{{ calculatedSalary.totalLessons }}</strong>
+                    </div>
+                    <div style="display: flex; justify-content: space-between; margin-bottom: 15px;">
+                        <span>Total Payments (Groups):</span>
+                        <strong style="font-size: 1.1rem;">{{ calculatedSalary.totalPayments | number }}</strong>
+                    </div>
+                    <div style="display: flex; justify-content: space-between; margin-bottom: 15px;">
+                        <span>Teacher Percentage:</span>
+                        <strong>{{ currentTeacher?.salaryPercentage }}%</strong>
+                    </div>
+                    <hr style="border: 0; border-top: 1px solid rgba(255,255,255,0.1); margin: 15px 0;">
+                    <div style="display: flex; justify-content: space-between; align-items: center;">
+                        <span style="font-size: 1.1rem;">Calculated Salary:</span>
+                        <strong style="font-size: 1.8rem; color: #3fb950;">{{ calculatedSalary.amount | number
+                            }}</strong>
+                    </div>
+                </div>
+
+                <div class="modal-actions" style="margin-top: 24px;">
+                    <button type="button" class="btn btn-secondary" (click)="showSalaryModal = false"
+                        style="width: 100%;">Close</button>
+                </div>
+            </div>
         </div>
     </div>
 </div>

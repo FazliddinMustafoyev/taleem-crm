@@ -34,6 +34,14 @@ export class AuthService {
         );
     }
 
+    getUserRole(): string | null {
+        const role = this.currentUserSubject.value?.role;
+        if (role === 1) return 'Admin';
+        if (role === 2) return 'Manager';
+        if (role === 3) return 'Accountant';
+        return null;
+    }
+
     logout(): void {
         localStorage.removeItem('taleem_user');
         this.currentUserSubject.next(null);

@@ -21,6 +21,7 @@ export class LayoutComponent {
         { path: '/groups', icon: '👥', label: 'Groups' },
         { path: '/attendance', icon: '✅', label: 'Attendance' },
         { path: '/payments', icon: '💰', label: 'Payments' },
+        { path: '/finance', icon: '💸', label: 'Finance' },
     ];
 
     constructor(public authService: AuthService) { }

@@ -12,6 +12,14 @@ public class AttendanceRepository : Repository<Attendance>, IAttendanceRepositor
     {
     }
 
+    public override async Task<List<Attendance>> GetAllAsync()
+    {
+        return await _dbSet
+            .Include(a => a.Student)
+            .Include(a => a.Group)
+            .ToListAsync();
+    }
+
     public async Task<List<Attendance>> GetByGroupIdAsync(int groupId)
     {
         return await _dbSet

@@ -18,6 +18,9 @@ public class TaleemDbContext : DbContext
     public DbSet<Attendance> Attendances { get; set; }
     public DbSet<User> Users { get; set; }
     public DbSet<StudentProgress> StudentProgresses { get; set; }
+    public DbSet<Expense> Expenses { get; set; }
+    public DbSet<TeacherAdvance> TeacherAdvances { get; set; }
+    public DbSet<News> News { get; set; }
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {

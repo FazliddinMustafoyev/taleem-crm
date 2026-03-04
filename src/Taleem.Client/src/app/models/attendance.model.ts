@@ -16,3 +16,15 @@ export interface CreateAttendanceDto {
     isPresent: boolean;
     isLate: boolean;
 }
+
+export interface BulkAttendanceDto {
+    groupId: number;
+    lessonDate: string;
+    students: StudentAttendanceDto[];
+}
+
+export interface StudentAttendanceDto {
+    studentId: number;
+    isPresent: boolean;
+    isLate: boolean;
+}

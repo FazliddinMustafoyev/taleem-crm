@@ -9,4 +9,5 @@ public class TeacherDto
     public int CourseId { get; set; }
     public string CourseName { get; set; } = default!;
     public int GroupCount { get; set; }
+    public decimal SalaryPercentage { get; set; }
 }

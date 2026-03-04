@@ -2,8 +2,10 @@ using System.Security.Cryptography;
 using System.Text;
 using Taleem.Application.DTOs.Teacher;
 using Taleem.Application.Interfaces.Services;
+using Taleem.Application.Interfaces.Repositories;
 using Taleem.Application.Repositories;
 using Taleem.Domain.Entities;
+using Taleem.Domain.Entities.Common;
 
 namespace Taleem.Application.Services;
 
@@ -11,11 +13,16 @@ public class TeacherService : ITeacherService
 {
     private readonly ITeacherRepository _teacherRepository;
     private readonly IAttendanceRepository _attendanceRepository;
+    private readonly IPaymentRepository _paymentRepository;
 
-    public TeacherService(ITeacherRepository teacherRepository, IAttendanceRepository attendanceRepository)
+    public TeacherService(
+        ITeacherRepository teacherRepository, 
+        IAttendanceRepository attendanceRepository,
+        IPaymentRepository paymentRepository)
     {
         _teacherRepository = teacherRepository;
         _attendanceRepository = attendanceRepository;
+        _paymentRepository = paymentRepository;
     }
 
     public async Task<List<TeacherDto>> GetAllAsync()
@@ -31,7 +38,7 @@ public class TeacherService : ITeacherService
             CourseId = t.CourseId,
             CourseName = t.Course?.CourseName ?? "",
             GroupCount = t.GroupCount,
-            SalaryPerLesson = t.SalaryPerLesson
+            SalaryPercentage = t.SalaryPercentage
         }).ToList();
     }
 
@@ -49,7 +56,7 @@ public class TeacherService : ITeacherService
             CourseId = teacher.CourseId,
             CourseName = teacher.Course?.CourseName ?? "",
             GroupCount = teacher.GroupCount,
-            SalaryPerLesson = teacher.SalaryPerLesson
+            SalaryPercentage = teacher.SalaryPercentage
         };
     }
 
@@ -66,7 +73,7 @@ public class TeacherService : ITeacherService
             PasswordHash = Convert.ToBase64String(hmac.ComputeHash(Encoding.UTF8.GetBytes(dto.Password))),
             PasswordSalt = Convert.ToBase64String(hmac.Key),
             CourseId = dto.CourseId,
-            SalaryPerLesson = dto.SalaryPerLesson,
+            SalaryPercentage = dto.SalaryPercentage,
             Course = null!,
             CreatedAt = DateTime.UtcNow,
             UpdatedAt = DateTime.UtcNow
@@ -83,7 +90,7 @@ public class TeacherService : ITeacherService
             Email = teacher.Email,
             CourseId = teacher.CourseId,
             GroupCount = 0,
-            SalaryPerLesson = teacher.SalaryPerLesson
+            SalaryPercentage = teacher.SalaryPercentage
         };
     }
 
@@ -97,7 +104,7 @@ public class TeacherService : ITeacherService
         teacher.PhoneNumber = dto.PhoneNumber;
         teacher.Email = dto.Email;
         teacher.CourseId = dto.CourseId;
-        teacher.SalaryPerLesson = dto.SalaryPerLesson;
+        teacher.SalaryPercentage = dto.SalaryPercentage;
         teacher.UpdatedAt = DateTime.UtcNow;
 
         _teacherRepository.Update(teacher);
@@ -115,27 +122,49 @@ public class TeacherService : ITeacherService
 
     public async Task<TeacherSalaryDto> CalculateSalaryAsync(int teacherId, DateTime startDate, DateTime endDate)
     {
-        var teacher = await _teacherRepository.GetByIdAsync(teacherId);
+        var teacher = await _teacherRepository.GetTeacherWithDetailsAsync(teacherId);
         if (teacher == null) throw new Exception("Teacher not found");
 
-        // Get all attendance records for this teacher's groups within the date range
+        // Make the date range inclusive of the whole 'endDate'
+        var finalStartDate = startDate.Date;
+        var finalEndDate = endDate.Date.AddDays(1).AddTicks(-1);
+
         var groupIds = teacher.Groups.Select(g => g.Id).ToList();
-        var allAttendances = await _attendanceRepository.GetAllAsync();
         
-        var lessonDates = allAttendances
-            .Where(a => groupIds.Contains(a.Group.Id) && a.LessonDate >= startDate && a.LessonDate <= endDate)
+        // 1. Get lesson count (keep it as info)
+        var allAttendances = await _attendanceRepository.GetAllAsync();
+        var lessonDatesFound = allAttendances
+            .Where(a => groupIds.Contains(a.Group.Id) && a.LessonDate >= finalStartDate && a.LessonDate <= finalEndDate)
             .Select(a => new { a.Group.Id, Date = a.LessonDate.Date })
             .Distinct()
             .ToList();
 
-        int totalLessons = lessonDates.Count;
+        // 2. Calculate sum of payments for students in these groups
+        decimal totalPaymentsSum = 0;
+        foreach (var group in teacher.Groups)
+        {
+            foreach (var student in group.Students)
+            {
+                // Sum all 'Paid' payments for this student in the date range
+                var paidAmount = student.Payments
+                    .Where(p => p.Status == PaymentStatus.Paid && 
+                                p.PaymentDate >= finalStartDate && 
+                                p.PaymentDate <= finalEndDate)
+                    .Sum(p => p.Amount);
+                
+                totalPaymentsSum += paidAmount;
+            }
+        }
+
+        var amount = (totalPaymentsSum * teacher.SalaryPercentage) / 100;
 
         return new TeacherSalaryDto
         {
             TeacherId = teacher.Id,
             TeacherName = $"{teacher.FirstName} {teacher.LastName}",
-            TotalLessons = totalLessons,
-            Amount = totalLessons * teacher.SalaryPerLesson
+            TotalLessons = lessonDatesFound.Count,
+            TotalPayments = totalPaymentsSum,
+            Amount = amount
         };
     }
 

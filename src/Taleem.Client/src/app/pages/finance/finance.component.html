@@ -1,0 +1,205 @@
+<div class="page-container">
+    <div class="page-header">
+        <div class="header-content">
+            <h1>Admin Panel</h1>
+            <p>Manage finances, advances and news announcements</p>
+        </div>
+    </div>
+
+    <div *ngIf="errorMessage" class="error-alert">
+        {{errorMessage}}
+    </div>
+
+    <div class="tabs-container">
+        <button [class.active]="activeTab === 'expenses'" (click)="setTab('expenses')">Expenses</button>
+        <button [class.active]="activeTab === 'advances'" (click)="setTab('advances')">Teacher Advances</button>
+        <button [class.active]="activeTab === 'news'" (click)="setTab('news')">News Management</button>
+    </div>
+
+    <div class="content-wrapper">
+        <!-- Expenses Section -->
+        <div *ngIf="activeTab === 'expenses'" class="tab-content">
+            <div class="card-grid">
+                <div class="card form-card">
+                    <h3>Add New Expense</h3>
+                    <form (ngSubmit)="addExpense()">
+                        <div class="form-group">
+                            <label>Title</label>
+                            <input type="text" [(ngModel)]="newExpense.title" name="title" required
+                                placeholder="e.g. Electricity Bill">
+                        </div>
+                        <div class="form-group">
+                            <label>Category</label>
+                            <select [(ngModel)]="newExpense.category" name="category">
+                                <option *ngFor="let cat of categories" [value]="cat">{{cat}}</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Amount</label>
+                            <input type="number" [(ngModel)]="newExpense.amount" name="amount" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Date</label>
+                            <input type="date" [(ngModel)]="newExpense.expenseDate" name="date" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Description</label>
+                            <textarea [(ngModel)]="newExpense.description" name="description"></textarea>
+                        </div>
+                        <button type="submit" class="btn-primary">Add Expense</button>
+                    </form>
+                </div>
+
+                <div class="card list-card">
+                    <h3>Recent Expenses</h3>
+                    <div class="table-container">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Date</th>
+                                    <th>Title</th>
+                                    <th>Category</th>
+                                    <th>Amount</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr *ngFor="let exp of expenses">
+                                    <td>{{exp.expenseDate | date}}</td>
+                                    <td>{{exp.title}}</td>
+                                    <td><span class="badge">{{exp.category}}</span></td>
+                                    <td>{{exp.amount | currency}}</td>
+                                    <td>
+                                        <button class="btn-icon delete" (click)="deleteExpense(exp.id)">
+                                            🗑️
+                                        </button>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Advances Section -->
+        <div *ngIf="activeTab === 'advances'" class="tab-content">
+            <div class="card-grid">
+                <div class="card form-card">
+                    <h3>Give Teacher Advance</h3>
+                    <form (ngSubmit)="addAdvance()">
+                        <div class="form-group">
+                            <label>Teacher</label>
+                            <select [(ngModel)]="newAdvance.teacherId" name="teacherId" required>
+                                <option value="0">Select Teacher</option>
+                                <option *ngFor="let t of teachers" [value]="t.id">{{t.fullName}}
+                                </option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Amount</label>
+                            <input type="number" [(ngModel)]="newAdvance.amount" name="amount" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Date</label>
+                            <input type="date" [(ngModel)]="newAdvance.advanceDate" name="date" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Description</label>
+                            <textarea [(ngModel)]="newAdvance.description" name="description"></textarea>
+                        </div>
+                        <button type="submit" class="btn-primary">Record Advance</button>
+                    </form>
+                </div>
+
+                <div class="card list-card">
+                    <h3>Recent Advances</h3>
+                    <div class="table-container">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Date</th>
+                                    <th>Teacher</th>
+                                    <th>Amount</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr *ngFor="let adv of advances">
+                                    <td>{{adv.advanceDate | date}}</td>
+                                    <td>{{adv.teacherName}}</td>
+                                    <td>{{adv.amount | currency}}</td>
+                                    <td>
+                                        <button class="btn-icon delete" (click)="deleteAdvance(adv.id)">
+                                            🗑️
+                                        </button>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- News Management Section -->
+        <div *ngIf="activeTab === 'news'" class="tab-content">
+            <div class="card-grid">
+                <div class="card form-card">
+                    <h3>Publish News</h3>
+                    <form (ngSubmit)="addNews()">
+                        <div class="form-group">
+                            <label>Title</label>
+                            <input type="text" [(ngModel)]="newNews.title" name="n-title" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Image URL (Optional)</label>
+                            <input type="text" [(ngModel)]="newNews.imageUrl" name="n-image">
+                        </div>
+                        <div class="form-group">
+                            <label>Content</label>
+                            <textarea [(ngModel)]="newNews.content" name="n-content" rows="6" required></textarea>
+                        </div>
+                        <div class="form-group checkbox-group">
+                            <input type="checkbox" [(ngModel)]="newNews.isPublished" name="n-pub" id="isPub">
+                            <label for="isPub">Publish immediately</label>
+                        </div>
+                        <button type="submit" class="btn-primary">Publish News</button>
+                    </form>
+                </div>
+
+                <div class="card list-card">
+                    <h3>Announcements List</h3>
+                    <div class="table-container">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Date</th>
+                                    <th>Title</th>
+                                    <th>Status</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr *ngFor="let item of news">
+                                    <td>{{item.publishedAt | date}}</td>
+                                    <td>{{item.title}}</td>
+                                    <td>
+                                        <span class="badge" [class.inactive]="!item.isPublished">
+                                            {{item.isPublished ? 'Published' : 'Draft'}}
+                                        </span>
+                                    </td>
+                                    <td>
+                                        <button class="btn-icon delete" (click)="deleteNews(item.id)">
+                                            🗑️
+                                        </button>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
