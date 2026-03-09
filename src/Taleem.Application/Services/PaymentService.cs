@@ -11,13 +11,16 @@ public class PaymentService : IPaymentService
 {
     private readonly IPaymentRepository _paymentRepository;
     private readonly IStudentRepository _studentRepository;
+    private readonly INotificationService _notificationService;
 
     public PaymentService(
         IPaymentRepository paymentRepository,
-        IStudentRepository studentRepository)
+        IStudentRepository studentRepository,
+        INotificationService notificationService)
     {
         _paymentRepository = paymentRepository;
         _studentRepository = studentRepository;
+        _notificationService = notificationService;
     }
 
     public async Task<List<PaymentDto>> GetAllAsync()
@@ -103,6 +106,23 @@ public class PaymentService : IPaymentService
     {
         var payments = await _paymentRepository.GetUnpaidAsync();
         return payments.Select(MapToDto).ToList();
+    }
+
+    public async Task SendRemindersAsync()
+    {
+        var unpaidPayments = await _paymentRepository.GetUnpaidAsync();
+
+        foreach (var payment in unpaidPayments)
+        {
+            if (payment.Student != null && !string.IsNullOrEmpty(payment.Student.ParentPhoneNumber))
+            {
+                await _notificationService.SendPaymentReminderAsync(
+                    payment.Student.ParentPhoneNumber,
+                    $"{payment.Student.FirstName} {payment.Student.LastName}",
+                    payment.Amount,
+                    payment.ForMonth?.ToString("MMMM yyyy") ?? DateTime.Now.ToString("MMMM yyyy"));
+            }
+        }
     }
 
     private static PaymentDto MapToDto(Payment p)

@@ -19,6 +19,7 @@ public class GroupRepository : Repository<Group>, IGroupRepository
             .Include(g => g.Course)
             .Include(g => g.Teacher)
             .Include(g => g.Students)
+            .Include(g => g.Room)
             .ToListAsync();
     }
 
@@ -28,6 +29,7 @@ public class GroupRepository : Repository<Group>, IGroupRepository
             .Include(g => g.Course)
             .Include(g => g.Teacher)
             .Include(g => g.Students)
+            .Include(g => g.Room)
             .FirstOrDefaultAsync(g => g.Id == id);
     }
 }

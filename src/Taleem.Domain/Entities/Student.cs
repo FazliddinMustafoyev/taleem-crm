@@ -8,6 +8,8 @@ public class Student : BaseEntity
     public required string LastName { get; set; }
 
     public required string PhoneNumber { get; set; }
+    public string? ParentName { get; set; }
+    public string? ParentPhoneNumber { get; set; }
     public required DateTime DateOfBirth { get; set; }
     public required StudentStatusEnum Status { get; set; }
 

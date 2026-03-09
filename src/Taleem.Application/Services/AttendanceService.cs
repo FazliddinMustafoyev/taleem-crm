@@ -11,15 +11,18 @@ public class AttendanceService : IAttendanceService
     private readonly IAttendanceRepository _attendanceRepository;
     private readonly IStudentRepository _studentRepository;
     private readonly IGroupRepository _groupRepository;
+    private readonly INotificationService _notificationService;
 
     public AttendanceService(
         IAttendanceRepository attendanceRepository,
         IStudentRepository studentRepository,
-        IGroupRepository groupRepository)
+        IGroupRepository groupRepository,
+        INotificationService notificationService)
     {
         _attendanceRepository = attendanceRepository;
         _studentRepository = studentRepository;
         _groupRepository = groupRepository;
+        _notificationService = notificationService;
     }
 
     public async Task<List<AttendanceDto>> GetAllAsync()
@@ -95,6 +98,15 @@ public class AttendanceService : IAttendanceService
         await _attendanceRepository.AddAsync(attendance);
         await _attendanceRepository.SaveChangesAsync();
 
+        // Send Notification if Absent
+        if (!attendance.IsPresent && !string.IsNullOrEmpty(student.ParentPhoneNumber))
+        {
+            await _notificationService.SendAttendanceAlertAsync(
+                student.ParentPhoneNumber, 
+                $"{student.FirstName} {student.LastName}", 
+                true);
+        }
+
         return new AttendanceDto
         {
             Id = attendance.Id,
@@ -130,6 +142,15 @@ public class AttendanceService : IAttendanceService
             };
 
             await _attendanceRepository.AddAsync(attendance);
+
+            // Notify parent if student is absent
+            if (!attendance.IsPresent && !string.IsNullOrEmpty(student.ParentPhoneNumber))
+            {
+                await _notificationService.SendAttendanceAlertAsync(
+                    student.ParentPhoneNumber,
+                    $"{student.FirstName} {student.LastName}",
+                    true);
+            }
         }
 
         await _attendanceRepository.SaveChangesAsync();

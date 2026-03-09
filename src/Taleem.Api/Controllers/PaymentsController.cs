@@ -57,4 +57,11 @@ public class PaymentsController : ControllerBase
         await _paymentService.DeleteAsync(id);
         return NoContent();
     }
+
+    [HttpPost("send-reminders")]
+    public async Task<IActionResult> SendReminders()
+    {
+        await _paymentService.SendRemindersAsync();
+        return Ok(new { message = "Reminders are being sent to parents." });
+    }
 }

@@ -28,6 +28,7 @@ builder.Services.AddScoped<ICourseRepository, CourseRepository>();
 builder.Services.AddScoped<IAttendanceRepository, AttendanceRepository>();
 builder.Services.AddScoped<IPaymentRepository, PaymentRepository>();
 builder.Services.AddScoped<IUserRepository, UserRepository>();
+builder.Services.AddScoped<IRoomRepository, RoomRepository>();
 
 // Services
 builder.Services.AddScoped<IStudentService, StudentService>();
@@ -37,8 +38,10 @@ builder.Services.AddScoped<ICourseService, CourseService>();
 builder.Services.AddScoped<IAttendanceService, AttendanceService>();
 builder.Services.AddScoped<IPaymentService, PaymentService>();
 builder.Services.AddScoped<IUserService, UserService>();
+builder.Services.AddScoped<IRoomService, RoomService>();
 builder.Services.AddScoped<IFinanceService, Taleem.Infrastructure.Services.FinanceService>();
 builder.Services.AddScoped<INewsService, Taleem.Infrastructure.Services.NewsService>();
+builder.Services.AddScoped<INotificationService, Taleem.Infrastructure.Services.NotificationService>();
 
 // CORS
 builder.Services.AddCors(options =>
@@ -62,11 +65,16 @@ if (app.Environment.IsDevelopment())
 
 app.UseHttpsRedirection();
 
+app.UseDefaultFiles();
+app.UseStaticFiles();
+
 app.UseCors("AllowAll");
 
 app.UseAuthorization();
 
 app.MapControllers();
+
+app.MapFallbackToFile("index.html");
 
 // Seed database
 await DbInitializer.SeedAsync(app.Services);

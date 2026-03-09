@@ -31,6 +31,9 @@ public class StudentService : IStudentService
         {
             Id = s.Id,
             FullName = $"{s.FirstName} {s.LastName}",
+            PhoneNumber = s.PhoneNumber,
+            ParentName = s.ParentName,
+            ParentPhoneNumber = s.ParentPhoneNumber,
             DateOfBirth = s.DateOfBirth,
             GroupId = s.GroupId,
             PaymentStatus = s.Payments.OrderByDescending(p => p.CreatedAt).Select(p => p.Status).FirstOrDefault()
@@ -48,6 +51,9 @@ public class StudentService : IStudentService
         {
             Id = student.Id,
             FullName = $"{student.FirstName} {student.LastName}",
+            PhoneNumber = student.PhoneNumber,
+            ParentName = student.ParentName,
+            ParentPhoneNumber = student.ParentPhoneNumber,
             DateOfBirth = student.DateOfBirth,
             GroupId = student.GroupId,
             PaymentStatus = student.Payments.OrderByDescending(p => p.CreatedAt).Select(p => p.Status).FirstOrDefault()
@@ -67,6 +73,8 @@ public class StudentService : IStudentService
             LastName = dto.LastName,
             DateOfBirth = dto.BirthDate,
             PhoneNumber = dto.PhoneNumber,
+            ParentName = dto.ParentName,
+            ParentPhoneNumber = dto.ParentPhoneNumber,
             GroupId = dto.GroupId,
             Status = StudentStatusEnum.Active,
             CreatedAt = DateTime.UtcNow,
@@ -96,6 +104,9 @@ public class StudentService : IStudentService
         {
             Id = student.Id,
             FullName = $"{student.FirstName} {student.LastName}",
+            PhoneNumber = student.PhoneNumber,
+            ParentName = student.ParentName,
+            ParentPhoneNumber = student.ParentPhoneNumber,
             DateOfBirth = student.DateOfBirth,
             GroupId = student.GroupId,
             PaymentStatus = PaymentStatus.UnPaid
@@ -117,6 +128,8 @@ public class StudentService : IStudentService
         student.FirstName = dto.FirstName;
         student.LastName = dto.LastName;
         student.PhoneNumber = dto.PhoneNumber;
+        student.ParentName = dto.ParentName;
+        student.ParentPhoneNumber = dto.ParentPhoneNumber;
         student.DateOfBirth = dto.DateOfBirth;
         student.GroupId = dto.GroupId;
         student.UpdatedAt = DateTime.UtcNow;

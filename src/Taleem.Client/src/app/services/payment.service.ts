@@ -33,4 +33,8 @@ export class PaymentService {
     delete(id: number): Observable<void> {
         return this.http.delete<void>(`${this.url}/${id}`);
     }
+
+    sendReminders(): Observable<any> {
+        return this.http.post<any>(`${this.url}/send-reminders`, {});
+    }
 }

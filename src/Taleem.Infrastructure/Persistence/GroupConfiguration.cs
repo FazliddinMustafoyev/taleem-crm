@@ -17,5 +17,11 @@ public class GroupConfiguration : IEntityTypeConfiguration<Group>
                .WithMany(t => t.Groups)
                .HasForeignKey(g => g.TeacherId)
                .OnDelete(DeleteBehavior.Restrict);
+
+        builder.HasOne(g => g.Room)
+               .WithMany(r => r.Groups)
+               .HasForeignKey(g => g.RoomId)
+               .IsRequired(false)
+               .OnDelete(DeleteBehavior.SetNull);
     }
 }

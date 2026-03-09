@@ -15,6 +15,8 @@
                     <th>Course</th>
                     <th>Teacher</th>
                     <th>Students</th>
+                    <th>Room</th>
+                    <th>Schedule</th>
                     <th>Start</th>
                     <th>End</th>
                     <th>Actions</th>
@@ -27,6 +29,15 @@
                     <td><span class="badge">{{ g.courseName }}</span></td>
                     <td>{{ g.teacherName }}</td>
                     <td>{{ g.studentCount }}</td>
+                    <td><span class="badge badge-group">{{ g.roomName || 'unassigned' }}</span></td>
+                    <td>
+                        <span *ngIf="g.startTime || g.daysOfWeek" style="font-size:0.78rem;color:#a78bfa;">
+                            {{ g.daysOfWeek || '' }}
+                            <span *ngIf="g.startTime"> · {{ g.startTime.substring(0,5) }}–{{ g.endTime?.substring(0,5)
+                                }}</span>
+                        </span>
+                        <span *ngIf="!g.startTime && !g.daysOfWeek" style="color:#64748b;">–</span>
+                    </td>
                     <td>{{ g.startDate | date:'mediumDate' }}</td>
                     <td>{{ g.endDate | date:'mediumDate' }}</td>
                     <td class="actions">
@@ -35,10 +46,11 @@
                     </td>
                 </tr>
                 <tr *ngIf="groups.length === 0">
-                    <td colspan="8" class="empty-row">No groups found</td>
+                    <td colspan="10" class="empty-row">No groups found</td>
                 </tr>
             </tbody>
         </table>
+
     </div>
     <div class="modal-overlay" *ngIf="showForm" (click)="showForm = false">
         <div class="modal-card" (click)="$event.stopPropagation()">
@@ -67,6 +79,27 @@
                             name="startDate" required></div>
                     <div class="form-group"><label>End Date</label><input type="date" [(ngModel)]="form.endDate"
                             name="endDate" required></div>
+                </div>
+                <div class="form-group">
+                    <label>Assigned Room</label>
+                    <select [(ngModel)]="form.roomId" name="roomId">
+                        <option [ngValue]="undefined">Not Assigned</option>
+                        <option *ngFor="let r of rooms" [ngValue]="r.id">{{ r.name }} (Cap: {{r.capacity}})</option>
+                    </select>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Start Time</label>
+                        <input type="time" [(ngModel)]="form.startTime" name="startTime">
+                    </div>
+                    <div class="form-group">
+                        <label>End Time</label>
+                        <input type="time" [(ngModel)]="form.endTime" name="endTime">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Days of Week</label>
+                    <input [(ngModel)]="form.daysOfWeek" name="daysOfWeek" placeholder="e.g. Mon, Wed, Fri">
                 </div>
                 <div class="modal-actions">
                     <button type="button" class="btn btn-secondary" (click)="showForm = false">Cancel</button>

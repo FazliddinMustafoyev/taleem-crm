@@ -25,6 +25,7 @@ export class PaymentsComponent implements OnInit {
     selectedGroupFilter: number = 0;
     showForm = false;
     editingId: number | null = null;
+    isSending = false;
 
     form: any = {
         groupId: 0,
@@ -161,6 +162,23 @@ export class PaymentsComponent implements OnInit {
                 error: (err) => {
                     console.error(err);
                     alert('Could not delete payment record.');
+                }
+            });
+        }
+    }
+
+    sendReminders() {
+        if (confirm('Verify: Send SMS reminders to all students with unpaid fees for this month?')) {
+            this.isSending = true;
+            this.paymentService.sendReminders().subscribe({
+                next: (res) => {
+                    this.isSending = false;
+                    alert(res.message || 'Reminders sent successfully!');
+                },
+                error: (err) => {
+                    this.isSending = false;
+                    console.error(err);
+                    alert('Failed to send reminders. Please check your notification service.');
                 }
             });
         }
