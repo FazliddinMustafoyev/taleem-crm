@@ -36,7 +36,12 @@ public class GroupService : IGroupService
             TeacherName = g.Teacher != null ? $"{g.Teacher.FirstName} {g.Teacher.LastName}" : "",
             StudentCount = g.StudentCount,
             StartDate = g.StartDate,
-            EndDate = g.EndDate
+            EndDate = g.EndDate,
+            RoomId = g.RoomId,
+            RoomName = g.Room?.Name,
+            StartTime = g.StartTime,
+            EndTime = g.EndTime,
+            DaysOfWeek = g.DaysOfWeek
         }).ToList();
     }
 
@@ -55,7 +60,12 @@ public class GroupService : IGroupService
             TeacherName = group.Teacher != null ? $"{group.Teacher.FirstName} {group.Teacher.LastName}" : "",
             StudentCount = group.StudentCount,
             StartDate = group.StartDate,
-            EndDate = group.EndDate
+            EndDate = group.EndDate,
+            RoomId = group.RoomId,
+            RoomName = group.Room?.Name,
+            StartTime = group.StartTime,
+            EndTime = group.EndTime,
+            DaysOfWeek = group.DaysOfWeek
         };
     }
 
@@ -76,6 +86,10 @@ public class GroupService : IGroupService
             Teacher = teacher,
             StartDate = dto.StartDate,
             EndDate = dto.EndDate,
+            RoomId = dto.RoomId,
+            StartTime = dto.StartTime,
+            EndTime = dto.EndTime,
+            DaysOfWeek = dto.DaysOfWeek,
             CreatedAt = DateTime.UtcNow,
             UpdatedAt = DateTime.UtcNow
         };
@@ -93,7 +107,11 @@ public class GroupService : IGroupService
             TeacherName = $"{teacher.FirstName} {teacher.LastName}",
             StudentCount = 0,
             StartDate = group.StartDate,
-            EndDate = group.EndDate
+            EndDate = group.EndDate,
+            RoomId = group.RoomId,
+            StartTime = group.StartTime,
+            EndTime = group.EndTime,
+            DaysOfWeek = group.DaysOfWeek
         };
     }
 
@@ -102,17 +120,31 @@ public class GroupService : IGroupService
         var group = await _groupRepository.GetByIdAsync(id);
         if (group == null) throw new Exception("Group not found");
 
-        var course = await _courseRepository.GetByIdAsync(dto.CourseId);
-        if (course == null) throw new Exception("Course not found");
+        // Reload Course if it changed
+        if (group.CourseId != dto.CourseId)
+        {
+            var course = await _courseRepository.GetByIdAsync(dto.CourseId);
+            if (course == null) throw new Exception("Course not found");
+            group.Course = course;
+        }
 
-        var teacher = await _teacherRepository.GetByIdAsync(dto.TeacherId);
-        if (teacher == null) throw new Exception("Teacher not found");
+        // Reload Teacher if it changed
+        if (group.TeacherId != dto.TeacherId)
+        {
+            var teacher = await _teacherRepository.GetByIdAsync(dto.TeacherId);
+            if (teacher == null) throw new Exception("Teacher not found");
+            group.Teacher = teacher;
+        }
 
         group.GroupName = dto.GroupName;
         group.CourseId = dto.CourseId;
         group.TeacherId = dto.TeacherId;
         group.StartDate = dto.StartDate;
         group.EndDate = dto.EndDate;
+        group.RoomId = dto.RoomId;
+        group.StartTime = dto.StartTime;
+        group.EndTime = dto.EndTime;
+        group.DaysOfWeek = dto.DaysOfWeek;
         group.UpdatedAt = DateTime.UtcNow;
 
         _groupRepository.Update(group);

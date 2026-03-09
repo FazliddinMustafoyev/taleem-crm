@@ -17,6 +17,7 @@ export const routes: Routes = [
             { path: 'attendance', loadComponent: () => import('./pages/attendance/attendance.component').then(m => m.AttendanceComponent) },
             { path: 'payments', loadComponent: () => import('./pages/payments/payments.component').then(m => m.PaymentsComponent) },
             { path: 'finance', loadComponent: () => import('./pages/finance/finance.component').then(m => m.FinanceComponent) },
+            { path: 'rooms', loadComponent: () => import('./pages/rooms/rooms.component').then(m => m.RoomsComponent) },
             { path: '', redirectTo: 'dashboard', pathMatch: 'full' }
         ]
     },

@@ -20,7 +20,7 @@ export class StudentsComponent implements OnInit {
     showForm = false;
     editingId: number | null = null;
 
-    form: CreateStudentDto = { firstName: '', lastName: '', phoneNumber: '', birthDate: '', groupId: 0 };
+    form: CreateStudentDto = { firstName: '', lastName: '', phoneNumber: '', parentName: '', parentPhoneNumber: '', birthDate: '', groupId: 0 };
 
     constructor(private studentService: StudentService, private groupService: GroupService) { }
 
@@ -39,7 +39,7 @@ export class StudentsComponent implements OnInit {
 
     openCreate() {
         this.editingId = null;
-        this.form = { firstName: '', lastName: '', phoneNumber: '', birthDate: '', groupId: 0 };
+        this.form = { firstName: '', lastName: '', phoneNumber: '', parentName: '', parentPhoneNumber: '', birthDate: '', groupId: 0 };
         this.showForm = true;
     }
 
@@ -47,8 +47,13 @@ export class StudentsComponent implements OnInit {
         this.editingId = st.id;
         const parts = st.fullName.split(' ');
         this.form = {
-            firstName: parts[0] || '', lastName: parts.slice(1).join(' ') || '',
-            phoneNumber: '', birthDate: st.dateOfBirth?.split('T')[0] || '', groupId: st.groupId
+            firstName: parts[0] || '',
+            lastName: parts.slice(1).join(' ') || '',
+            phoneNumber: st.phoneNumber || '',
+            parentName: st.parentName || '',
+            parentPhoneNumber: st.parentPhoneNumber || '',
+            birthDate: st.dateOfBirth?.split('T')[0] || '',
+            groupId: st.groupId
         };
         this.showForm = true;
     }
@@ -56,8 +61,13 @@ export class StudentsComponent implements OnInit {
     save() {
         if (this.editingId) {
             const dto: UpdateStudentDto = {
-                firstName: this.form.firstName, lastName: this.form.lastName,
-                phoneNumber: this.form.phoneNumber, dateOfBirth: this.form.birthDate, groupId: this.form.groupId
+                firstName: this.form.firstName,
+                lastName: this.form.lastName,
+                phoneNumber: this.form.phoneNumber,
+                parentName: this.form.parentName,
+                parentPhoneNumber: this.form.parentPhoneNumber,
+                dateOfBirth: this.form.birthDate,
+                groupId: this.form.groupId
             };
             this.studentService.update(this.editingId, dto).subscribe(() => { this.showForm = false; this.load(); });
         } else {

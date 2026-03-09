@@ -4,7 +4,13 @@
             <h1 class="page-heading">💰 Payments</h1>
             <p class="page-subtitle">Manage student payments</p>
         </div>
-        <button class="btn btn-primary" (click)="openCreate()">+ Add Payment</button>
+        <div class="header-actions">
+            <button class="btn btn-outline" (click)="sendReminders()" [disabled]="isSending"
+                title="Send SMS reminders to all unpaid students">
+                {{ isSending ? '⏳ Sending...' : '📢 Send Reminders' }}
+            </button>
+            <button class="btn btn-primary" (click)="openCreate()">+ Add Payment</button>
+        </div>
     </div>
 
     <div class="filter-tabs">

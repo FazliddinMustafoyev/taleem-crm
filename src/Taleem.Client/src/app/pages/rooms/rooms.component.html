@@ -1,0 +1,172 @@
+<div class="page">
+    <div class="page-header">
+        <div>
+            <h1 class="page-heading">🏫 Room Management</h1>
+            <p class="page-subtitle">Manage campus rooms, capacity & schedules</p>
+        </div>
+        <button class="btn btn-primary" (click)="openCreate()">+ Add Room</button>
+    </div>
+
+    <div class="rooms-layout">
+        <!-- Room Cards Grid -->
+        <div class="rooms-grid">
+            <div class="room-card" *ngFor="let r of rooms" [class.selected]="selectedRoom?.id === r.id"
+                (click)="selectRoom(r)">
+                <div class="room-card-header">
+                    <div class="room-icon">🏫</div>
+                    <div class="room-info">
+                        <h3>{{ r.name }}</h3>
+                        <p class="room-desc">{{ r.description || 'No description' }}</p>
+                    </div>
+                    <span class="room-status" [ngClass]="getStatusClass(r)">
+                        {{ r.groups.length > 0 ? 'In Use' : 'Free' }}
+                    </span>
+                </div>
+
+                <div class="room-stats">
+                    <div class="stat">
+                        <span class="stat-icon">👥</span>
+                        <span class="stat-value">{{ r.capacity }}</span>
+                        <span class="stat-label">Capacity</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-icon">📅</span>
+                        <span class="stat-value">{{ r.groups.length }}</span>
+                        <span class="stat-label">Groups</span>
+                    </div>
+                </div>
+
+                <div class="room-actions" (click)="$event.stopPropagation()">
+                    <button class="btn-icon btn-edit" title="Edit" (click)="openEdit(r)">✏️</button>
+                    <button class="btn-icon btn-delete" title="Delete" (click)="deleteRoom(r.id)">🗑️</button>
+                </div>
+            </div>
+
+            <div class="empty-rooms" *ngIf="rooms.length === 0">
+                <span>🏫</span>
+                <p>No rooms found. Add your first room!</p>
+            </div>
+        </div>
+
+        <!-- Room Detail / Schedule Panel -->
+        <div class="room-detail-panel" *ngIf="selectedRoom">
+            <div class="detail-header">
+                <div>
+                    <h2>{{ selectedRoom.name }}</h2>
+                    <p>{{ selectedRoom.description || 'No description' }}</p>
+                </div>
+                <button class="close-btn" (click)="selectedRoom = null">✕</button>
+            </div>
+
+            <div class="detail-stats">
+                <div class="detail-stat">
+                    <span class="ds-value">{{ selectedRoom.capacity }}</span>
+                    <span class="ds-label">Max Capacity</span>
+                </div>
+                <div class="detail-stat">
+                    <span class="ds-value">{{ selectedRoom.groups.length }}</span>
+                    <span class="ds-label">Active Groups</span>
+                </div>
+                <div class="detail-stat">
+                    <span class="ds-value" [style.color]="selectedRoom.groups.length === 0 ? '#22c55e' : '#f59e0b'">
+                        {{ selectedRoom.groups.length === 0 ? 'Available' : 'Occupied' }}
+                    </span>
+                    <span class="ds-label">Status</span>
+                </div>
+            </div>
+
+            <h3 class="schedule-title">📅 Room Schedule</h3>
+
+            <div class="schedule-list" *ngIf="selectedRoom.groups.length > 0">
+                <div class="schedule-item" *ngFor="let g of selectedRoom.groups">
+                    <div class="schedule-item-left">
+                        <span class="group-name">{{ g.groupName }}</span>
+                        <span class="time-slot" *ngIf="g.startTime || g.endTime">
+                            🕐 {{ formatTime(g.startTime) }} – {{ formatTime(g.endTime) }}
+                        </span>
+                        <span class="time-slot" *ngIf="!g.startTime && !g.endTime">
+                            🕐 No time set
+                        </span>
+                    </div>
+                    <div class="days-badges">
+                        <span class="day-badge" *ngFor="let day of getDaysList(g.daysOfWeek)">{{ day }}</span>
+                        <span class="day-badge day-none" *ngIf="getDaysList(g.daysOfWeek).length === 0">No days</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="no-schedule" *ngIf="selectedRoom.groups.length === 0">
+                <span>✅</span>
+                <p>This room has no assigned groups. It's fully available!</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Also keep a summary table below -->
+    <div class="table-container" style="margin-top: 2rem;">
+        <table class="data-table">
+            <thead>
+                <tr>
+                    <th>Room Name</th>
+                    <th>Capacity</th>
+                    <th>Description</th>
+                    <th>Assigned Groups</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr *ngFor="let r of rooms">
+                    <td><strong>{{ r.name }}</strong></td>
+                    <td><span class="badge badge-group">{{ r.capacity }} seats</span></td>
+                    <td>{{ r.description || '-' }}</td>
+                    <td>
+                        <span *ngIf="r.groups.length === 0" class="text-muted">–</span>
+                        <span class="badge" *ngFor="let g of r.groups" style="margin-right:4px;">{{ g.groupName
+                            }}</span>
+                    </td>
+                    <td>
+                        <span class="status-badge" [ngClass]="getStatusClass(r)">
+                            {{ r.groups.length > 0 ? 'In Use' : 'Free' }}
+                        </span>
+                    </td>
+                    <td class="actions">
+                        <button class="btn-icon btn-edit" (click)="openEdit(r)">✏️</button>
+                        <button class="btn-icon btn-delete" (click)="deleteRoom(r.id)">🗑️</button>
+                    </td>
+                </tr>
+                <tr *ngIf="rooms.length === 0">
+                    <td colspan="6" class="empty-row">No rooms found</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <!-- Modal Form -->
+    <div class="modal-overlay" *ngIf="showForm" (click)="showForm = false">
+        <div class="modal-card" (click)="$event.stopPropagation()">
+            <h2>{{ editingId ? 'Edit Room' : 'Add Room' }}</h2>
+            <form (ngSubmit)="save()" class="modal-form">
+                <div class="form-group">
+                    <label>Room Name</label>
+                    <input [(ngModel)]="form.name" name="name" required placeholder="e.g. Room 101">
+                </div>
+                <div class="form-group">
+                    <label>Capacity</label>
+                    <input type="number" [(ngModel)]="form.capacity" name="capacity" required min="1">
+                </div>
+                <div class="form-group">
+                    <label>Description (Optional)</label>
+                    <textarea [(ngModel)]="form.description" name="description" rows="3"
+                        placeholder="e.g. Computer lab, ground floor..."></textarea>
+                </div>
+                <div class="modal-actions">
+                    <button type="button" class="btn btn-secondary" (click)="showForm = false">Cancel</button>
+                    <button type="submit" class="btn btn-primary" [disabled]="!form.name || form.capacity < 1">
+                        {{ editingId ? 'Update Room' : 'Create Room' }}
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>

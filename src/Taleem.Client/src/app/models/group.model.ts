@@ -8,6 +8,11 @@ export interface GroupDto {
     studentCount: number;
     startDate: string;
     endDate: string;
+    roomId?: number;
+    roomName?: string;
+    startTime?: string;
+    endTime?: string;
+    daysOfWeek?: string;
 }
 
 export interface CreateGroupDto {
@@ -16,6 +21,10 @@ export interface CreateGroupDto {
     teacherId: number;
     startDate: string;
     endDate: string;
+    roomId?: number;
+    startTime?: string;
+    endTime?: string;
+    daysOfWeek?: string;
 }
 
 export interface UpdateGroupDto {
@@ -24,4 +33,8 @@ export interface UpdateGroupDto {
     teacherId: number;
     startDate: string;
     endDate: string;
+    roomId?: number;
+    startTime?: string;
+    endTime?: string;
+    daysOfWeek?: string;
 }

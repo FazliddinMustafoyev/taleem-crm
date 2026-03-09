@@ -10,4 +10,5 @@ public interface IPaymentService
     Task UpdateAsync(int id, UpdatePaymentDto dto);
     Task DeleteAsync(int id);
     Task<List<PaymentDto>> GetUnpaidAsync();
+    Task SendRemindersAsync();
 }

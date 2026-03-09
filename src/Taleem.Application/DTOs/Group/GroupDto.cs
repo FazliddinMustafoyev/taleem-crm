@@ -11,4 +11,9 @@ public class GroupDto
     public int StudentCount { get; set; }
     public DateTime StartDate { get; set; }
     public DateTime EndDate { get; set; }
+    public int? RoomId { get; set; }
+    public string? RoomName { get; set; }
+    public TimeSpan? StartTime { get; set; }
+    public TimeSpan? EndTime { get; set; }
+    public string? DaysOfWeek { get; set; }
 }

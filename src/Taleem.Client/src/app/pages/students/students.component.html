@@ -68,6 +68,16 @@
                         <input type="date" [(ngModel)]="form.birthDate" name="birthDate" required>
                     </div>
                 </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Parent Name</label>
+                        <input [(ngModel)]="form.parentName" name="parentName">
+                    </div>
+                    <div class="form-group">
+                        <label>Parent Phone</label>
+                        <input [(ngModel)]="form.parentPhoneNumber" name="parentPhoneNumber">
+                    </div>
+                </div>
                 <div class="form-group">
                     <label>Group</label>
                     <select [(ngModel)]="form.groupId" name="groupId" required>
